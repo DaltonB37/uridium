@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import {
   Check, ExternalLink, Circle, Scissors, Truck, Sandwich, Sparkles, Shirt, PenTool, QrCode,
-  Clapperboard, Film, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike,
+  Clapperboard, Film, ChevronLeft, ChevronRight, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike,
 } from 'lucide-react'
 
 const Icones = { Scissors, Truck, Sandwich, Sparkles, Shirt, PenTool, QrCode, Clapperboard, Film, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike }
@@ -37,6 +37,68 @@ function PreviaCelular({ projeto }) {
   )
 }
 
+
+/* Carrossel: no celular arrasta para o lado; no PC usa as setas. Sem biblioteca, só o rolar do navegador. */
+function Carrossel({ children, total, rotulo }) {
+  const trilho = useRef(null)
+  const [atual, setAtual] = useState(0)
+  const [visiveis, setVisiveis] = useState(1)
+
+  const medir = useCallback(() => {
+    const t = trilho.current
+    if (!t) return
+    const item = t.querySelector('.item-carrossel')
+    if (!item) return
+    const passo = item.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)
+    setAtual(Math.round(t.scrollLeft / passo))
+    setVisiveis(Math.max(1, Math.round(t.clientWidth / passo)))
+  }, [])
+
+  useEffect(() => {
+    medir()
+    window.addEventListener('resize', medir)
+    return () => window.removeEventListener('resize', medir)
+  }, [medir])
+
+  const ir = (dir) => {
+    const t = trilho.current
+    const item = t.querySelector('.item-carrossel')
+    const passo = item.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)
+    t.scrollBy({ left: dir * passo * visiveis, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+
+  const ultimo = Math.max(0, total - visiveis)
+  const ate = Math.min(total, atual + visiveis)
+  const seta = 'grid h-11 w-11 place-items-center rounded-full border border-borda bg-noite/80 transition hover:border-roxo disabled:opacity-30 disabled:hover:border-borda'
+
+  return (
+    <div role="region" aria-roledescription="carrossel" aria-label={rotulo}>
+      <div
+        ref={trilho}
+        onScroll={medir}
+        tabIndex={0}
+        className="trilho-carrossel -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-2"
+      >
+        {children}
+      </div>
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <p className="text-sm text-suave" aria-live="polite">
+          {visiveis > 1 ? `${atual + 1} a ${ate}` : atual + 1} de {total}
+          <span className="sm:hidden"> · arraste para o lado</span>
+        </p>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => ir(-1)} disabled={atual <= 0} aria-label="Ver anteriores" className={seta}>
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button type="button" onClick={() => ir(1)} disabled={atual >= ultimo} aria-label="Ver próximos" className={seta}>
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function ProjetosProntos() {
   return (
     <Secao
@@ -44,9 +106,9 @@ export function ProjetosProntos() {
       titulo="Projetos prontos para o seu negócio"
       subtitulo="Abra a demonstração no seu celular e teste de verdade: agende, monte um pedido, envie pelo WhatsApp. Colocamos a sua marca, seus produtos e seus preços."
     >
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <Carrossel total={PROJETOS.length + 1} rotulo="Projetos prontos">
         {PROJETOS.map((p) => (
-          <article key={p.pasta} className="group flex flex-col overflow-hidden rounded-3xl border border-borda bg-noite/60 transition hover:border-roxo/60">
+          <article key={p.pasta} className="item-carrossel group flex flex-col overflow-hidden rounded-3xl border border-borda bg-noite/60 transition hover:border-roxo/60">
             <div
               className="relative px-6 pb-4 pt-8"
               style={{ background: `radial-gradient(80% 90% at 50% 100%, ${p.cor[0]}33, transparent 70%)` }}
@@ -87,7 +149,7 @@ export function ProjetosProntos() {
             </div>
           </article>
         ))}
-        <article className="flex flex-col justify-center rounded-3xl border border-dashed border-borda p-8">
+        <article className="item-carrossel flex flex-col justify-center rounded-3xl border border-dashed border-borda p-8">
           <h3 className="text-xl font-semibold">Seu nicho não está aqui?</h3>
           <p className="mt-3 text-suave">
             Oficina, pet shop, academia, imobiliária, escola... Partimos do projeto mais parecido e adaptamos para o seu negócio.
@@ -96,7 +158,7 @@ export function ProjetosProntos() {
             Falar sobre o meu negócio
           </BotaoZap>
         </article>
-      </div>
+      </Carrossel>
       <p className="mt-6 text-sm text-suave/80">
         Hospedagem gratuita inclusa. Manutenção opcional por R$ {MANUTENCAO}/mês. Domínio próprio (.com.br) é registrado em seu nome, cerca de R$ 40 por ano.
       </p>
