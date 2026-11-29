@@ -1,0 +1,29 @@
+/* Versão 4 "Galáxia" */
+body { background: #07040F; }
+.hero-v4 { background: radial-gradient(60% 50% at 50% 55%, #3b1a7a44, transparent 70%), #07040F; }
+.galaxia-v4 { position: absolute; inset: 0; z-index: -1; }
+.galaxia-v4 > * { width: 100%; height: 100%; }
+.hero-v4::after { content: ''; position: absolute; inset: auto 0 0 0; height: 160px; background: linear-gradient(transparent, var(--color-espaco)); z-index: -1; pointer-events: none; }
+
+.titulo-v4 { font-size: clamp(2.6rem, 7.6vw, 6rem); line-height: 1; letter-spacing: -0.045em; text-shadow: 0 10px 60px #0008; }
+.ramo-v4 { display: flex; justify-content: center; margin-top: .08em; color: #E2A6FF; }
+
+.cartao-luz-v4 { border-radius: 28px !important; border: 1px solid #ffffff14; background: #110b20cc; padding: 30px; height: 100%; }
+.destaque-v4 { border-color: #8b5cf680; box-shadow: 0 30px 90px -40px #8b5cf6; }
+
+/* demos: carrossel no celular, grade no PC */
+.trilho-v4 { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 10px 20px 20px; scrollbar-width: none; }
+.trilho-v4::-webkit-scrollbar { display: none; }
+.item-v4 { scroll-snap-align: start; }
+@media (min-width: 640px) { .trilho-v4 { grid-auto-columns: 44%; } }
+@media (min-width: 1024px) { .trilho-v4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding: 0; } }
+.item-v4 img { object-fit: cover; object-position: top; }
+.selo-nicho-v4 { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: #0c0816d9; color: #F5F3FF; font: 600 12px/1 var(--font-sans); backdrop-filter: blur(6px); }
+
+/* menu flutuante */
+.dock-v4 { position: fixed; left: 50%; bottom: 16px; z-index: 50; display: flex; gap: 4px; padding: 6px; border-radius: 22px; background: #140d26e6; border: 1px solid #ffffff1f; backdrop-filter: blur(14px); box-shadow: 0 20px 50px -15px #000; translate: -50% 140%; opacity: 0; transition: translate .35s, opacity .35s; }
+.dock-v4.ver { translate: -50% 0; opacity: 1; }
+.dock-v4 a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 58px; padding: 8px 6px 6px; border-radius: 16px; color: #C9C2DD; font-size: 11px; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
+.dock-v4 a:hover { background: #ffffff12; color: #fff; transform: translateY(-3px); }
+.dock-v4 a.zap-v4 { background: #25D366; color: #0C0816; }
+@media (prefers-reduced-motion: reduce) { .dock-v4, .dock-v4 a { transition: none; } }

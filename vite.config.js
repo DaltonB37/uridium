@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -34,7 +35,8 @@ const regrasDeSeguranca = {
 // em qualquer hospedagem e no seu domínio futuro sem mudar nada.
 export default defineConfig({
   base: './',
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [react(), tailwindcss(), regrasDeSeguranca],
   // duas páginas: o site atual (index.html) e a prévia da versão 2.0 (v2.html)
-  build: { rollupOptions: { input: { main: "index.html", v2: "v2.html" } } },
+  build: { rollupOptions: { input: { main: "index.html", v2: "v2.html", v3: "v3.html", v4: "v4.html" } } },
 })
