@@ -172,3 +172,46 @@ details[open] .seta { rotate: 45deg; }
   pointer-events: none;
   z-index: -1;
 }
+
+/* ---------- Prévia dinâmica: celular que conta a venda + cristal ---------- */
+.cena-3d { perspective: 900px; }
+.inclina {
+  transform: rotateX(var(--incl-x, 0deg)) rotateY(var(--incl-y, 0deg));
+  transition: transform 0.4s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.cristal-flutuante {
+  z-index: 11;
+  filter: drop-shadow(0 10px 30px #D946EF66);
+  transform: translate(calc(var(--incl-y, 0deg) / 1deg * -1.2px), calc(var(--incl-x, 0deg) / 1deg * 1.2px))
+             rotate(calc(var(--incl-y, 0deg) * 1.5));
+  transition: transform 0.5s ease-out;
+  animation: flutuar 6s ease-in-out infinite;
+}
+@keyframes flutuar {
+  50% { translate: 0 -10px; }
+}
+.tela { transition: transform 0.6s cubic-bezier(.2,.8,.2,1), opacity 0.6s; }
+.tela[data-estado="atual"] { transform: none; opacity: 1; z-index: 2; }
+.tela[data-estado="saindo"] { transform: translateX(-30%) scale(0.94); opacity: 0; z-index: 1; }
+.tela[data-estado="esperando"] { transform: translateX(100%); opacity: 1; z-index: 0; transition: none; }
+.transicao-suave { transition: opacity 0.5s, transform 0.5s; }
+.cursor-piscando { animation: piscar 1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+.botao-tocado { animation: apertar 0.35s ease-in-out 1.6s 1 both; }
+@keyframes apertar { 50% { transform: scale(0.94); filter: brightness(1.2); } }
+.toque {
+  position: absolute; left: 50%; top: 50%;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 9999px; background: #ffffffaa;
+  opacity: 0; animation: tocar 0.8s ease-out 1.5s 1 both;
+}
+@keyframes tocar {
+  0% { opacity: 0.9; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inclina, .cristal-flutuante { transform: none; animation: none; }
+  .tela { transition: none; }
+}

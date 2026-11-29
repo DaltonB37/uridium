@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, Check } from 'lucide-react'
 import { Logo, BotaoZap } from './ui'
+import { CelularVivo, useInclinacao } from './CelularVivo'
 
 const LINKS = [
   { href: '#projetos', rotulo: 'Projetos prontos' },
@@ -69,40 +70,11 @@ const NICHOS_ORBITA = [
   { nome: 'Oficina', angulo: '300deg' },
 ]
 
-function Celular() {
-  return (
-    <div className="relative z-10 w-[230px] rounded-[2.2rem] border border-borda bg-[#0B141A] p-2 shadow-[0_30px_80px_-20px_#8B5CF680]">
-      <div className="overflow-hidden rounded-[1.8rem]">
-        <div className="flex items-center gap-2.5 bg-[#1F2C34] px-3.5 py-3">
-          <div className="grid h-8 w-8 place-items-center rounded-full bg-zap-escuro font-display text-xs font-bold">BC</div>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold">Barbearia do Caio</p>
-            <p className="text-[11px] text-[#8696A0]">online</p>
-          </div>
-        </div>
-        <div className="flex min-h-[290px] flex-col gap-2 bg-[#0B141A] px-3 py-4 text-[13px]">
-          <p className="mx-auto mb-1 rounded-md bg-[#182229] px-2 py-0.5 text-[10px] text-[#8696A0]">Mensagem enviada pelo site</p>
-          <div className="balao ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-[#005C4B] px-2.5 py-1.5" style={{ animationDelay: '0.6s' }}>
-            Olá! Vi o site e quero agendar um corte no sábado de manhã.
-            <span className="mt-0.5 block text-right text-[10px] text-[#8696A0]">09:41</span>
-          </div>
-          <div className="balao max-w-[85%] rounded-lg rounded-tl-none bg-[#1F2C34] px-2.5 py-1.5" style={{ animationDelay: '1.6s' }}>
-            Bom dia! Tenho 9h ou 10h30. Qual fica melhor?
-            <span className="mt-0.5 block text-right text-[10px] text-[#8696A0]">09:42</span>
-          </div>
-          <div className="balao ml-auto max-w-[85%] rounded-lg rounded-tr-none bg-[#005C4B] px-2.5 py-1.5" style={{ animationDelay: '2.6s' }}>
-            9h, fechado!
-            <span className="mt-0.5 block text-right text-[10px] text-[#8696A0]">09:42</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function SistemaOrbital() {
+  const cena = useInclinacao()
   return (
-    <div className="relative mx-auto grid aspect-square w-full max-w-[520px] place-items-center [container-type:size]" aria-hidden="true">
+    <div ref={cena} className="cena-3d relative mx-auto grid aspect-square w-full max-w-[520px] place-items-center [container-type:size]">
+      <img src="./simbolo.svg" alt="" aria-hidden="true" className="cristal-flutuante pointer-events-none absolute right-[4%] top-[2%] w-[22%]" />
       <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,#8B5CF640,transparent_65%)] blur-2xl" />
       <div className="orbita" style={{ width: '62%', height: '62%', '--tempo': '60s' }} />
       <div className="orbita" style={{ width: '96%', height: '96%', '--tempo': '45s' }}>
@@ -114,7 +86,7 @@ function SistemaOrbital() {
           </div>
         ))}
       </div>
-      <Celular />
+      <div className="inclina"><CelularVivo /></div>
     </div>
   )
 }
