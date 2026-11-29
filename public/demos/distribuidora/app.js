@@ -185,6 +185,51 @@ PRODUTOS.filter((p) => p.cat === 'combos').forEach((p) => {
   p.opcoes = [{ id: 'kit', rotulo: 'Kit completo', preco: p.preco }];
 });
 
+/* ---------------------------------------------------------------------
+   Estoque ao vivo (contado em unidades; o fardo c/ 12 gasta 12)
+   O painel (painel.html) muda as quantidades. Zerou, sai do app.
+   --------------------------------------------------------------------- */
+const LOJA_ESTOQUE = 'mare-alta';
+const LIMITE_BAIXO = 6;
+const ESTOQUE_INICIAL = {
+  'pilsen-350': 96, 'pilsen-473': 60, 'puromalte-330': 36, 'pilsen-600': 24, 'ipa-500': 5, 'semalcool-350': 18,
+  'cola-2l': 30, 'guarana-2l': 26, 'laranja-2l': 8, 'cola-350': 48, 'tonica-350': 12, 'energetico-473': 20,
+  'galao-20l': 14, 'agua-500': 60, 'agua-gas-500': 24, 'agua-1500': 30, 'coco-1l': 4,
+  'gas-p13': 10, 'gas-p45': 2, 'kit-registro': 6,
+  'gelo-5': 25, 'gelo-2': 30, 'gelo-barra': 6, 'carvao-3': 15, 'carvao-5': 12, 'acendedor': 20,
+  'vodka-1l': 8, 'cachaca-700': 10, 'gin-750': 3, 'whisky-1l': 4, 'vinho-750': 12,
+};
+const unidadesOpcao = (o) => (o && o.un) || 1;
+function estoqueDe(est, pid) {
+  const v = est && est.qtd ? est.qtd[pid] : undefined;
+  return typeof v === 'number' ? v : (ESTOQUE_INICIAL[pid] || 0);
+}
+// Quantas unidades de cada produto um carrinho gasta (combos abrem nos itens)
+function consumoDoCarrinho(carrinho) {
+  const uso = {};
+  Object.keys(carrinho || {}).forEach((chave) => {
+    const it = acharItem(chave);
+    if (!it) return;
+    const q = carrinho[chave];
+    if (it.produto.cat === 'combos') {
+      it.produto.itens.forEach(([pid, oid, n]) => {
+        const o = MAPA_PRODUTOS[pid].opcoes.find((x) => x.id === oid);
+        uso[pid] = (uso[pid] || 0) + unidadesOpcao(o) * n * q;
+      });
+    } else uso[it.produto.id] = (uso[it.produto.id] || 0) + unidadesOpcao(it.opcao) * q;
+  });
+  return uso;
+}
+function cabeNoEstoque(est, carrinho) {
+  const uso = consumoDoCarrinho(carrinho);
+  return Object.keys(uso).every((pid) => uso[pid] <= estoqueDe(est, pid));
+}
+function opcaoDisponivel(est, p, o) {
+  const c = {}; c[chaveItem(p.id, o.id)] = 1;
+  return cabeNoEstoque(est, c);
+}
+function produtoDisponivel(est, p) { return p.opcoes.some((o) => opcaoDisponivel(est, p, o)); }
+
 function brl(centavos) {
   const neg = centavos < 0;
   const c = Math.abs(Math.round(centavos));
@@ -433,7 +478,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { LOJA, HORARIOS, BAIRROS, CATEGORIAS, PRODUTOS, brl, lerReais, chaveItem, acharItem, linhasDoCarrinho, alterarQtd, calcularTotais, validarPedido, criarPedido, montarMensagem, urlWhatsApp, statusLoja, horaDaLoja, filtrarProdutos, repetirPedido, normalizar, svgProduto, desenho };
 }
 
-if (typeof window !== 'undefined' && typeof document !== 'undefined') iniciarApp();
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && !window.SO_DADOS) iniciarApp();
 
 /* =====================================================================
    Interface
@@ -460,6 +505,24 @@ function iniciarApp() {
   linhasDoCarrinho(ler(CH.carrinho, {})).forEach((l) => { estado.carrinho[l.chave] = l.qtd; });
 
   const salvarCarrinho = () => gravar(CH.carrinho, estado.carrinho);
+
+  /* ---------- Estoque ao vivo ---------- */
+  const temEstoque = typeof window.Estoque !== 'undefined';
+  let est = temEstoque ? window.Estoque.ler(LOJA_ESTOQUE, { qtd: {} }) : { qtd: {} };
+  // Tira do carrinho o que não cabe mais no estoque
+  function ajustarCarrinhoAoEstoque() {
+    const novo = {};
+    const tirados = [];
+    Object.keys(estado.carrinho).forEach((chave) => {
+      const teste = Object.assign({}, novo);
+      teste[chave] = estado.carrinho[chave];
+      if (cabeNoEstoque(est, teste)) novo[chave] = estado.carrinho[chave];
+      else { const it = acharItem(chave); if (it) tirados.push(it.produto.nome); }
+    });
+    estado.carrinho = novo;
+    return tirados;
+  }
+  ajustarCarrinhoAoEstoque();
   const pedidos = () => ler(CH.pedidos, []);
 
   /* ---------- Toast ---------- */
@@ -485,9 +548,11 @@ function iniciarApp() {
   }
 
   /* ---------- Cartões de produto ---------- */
+  const opcoesVivas = (p) => p.opcoes.filter((o) => opcaoDisponivel(est, p, o));
   function opcaoAtual(p) {
-    if (estado.opcaoSel[p.id]) return p.opcoes.find((o) => o.id === estado.opcaoSel[p.id]) || p.opcoes[0];
-    return p.opcoes.find((o) => estado.carrinho[chaveItem(p.id, o.id)]) || p.opcoes[0];
+    const vivas = opcoesVivas(p).length ? opcoesVivas(p) : p.opcoes;
+    if (estado.opcaoSel[p.id]) return vivas.find((o) => o.id === estado.opcaoSel[p.id]) || vivas[0];
+    return vivas.find((o) => estado.carrinho[chaveItem(p.id, o.id)]) || vivas[0];
   }
 
   function stepperHTML(chave, nome, compacto) {
@@ -507,8 +572,9 @@ function iniciarApp() {
     const chave = chaveItem(p.id, op.id);
     const nomeOp = p.opcoes.length > 1 ? `${p.nome}, ${op.rotulo}` : p.nome;
     let opcoes = '';
-    if (p.opcoes.length > 1) {
-      opcoes = `<div class="opcoes" role="radiogroup" aria-label="Embalagem de ${esc(p.nome)}">${p.opcoes.map((o) => {
+    const vivas = opcoesVivas(p);
+    if (vivas.length > 1) {
+      opcoes = `<div class="opcoes" role="radiogroup" aria-label="Embalagem de ${esc(p.nome)}">${vivas.map((o) => {
         const q = estado.carrinho[chaveItem(p.id, o.id)] || 0;
         return `<button type="button" role="radio" aria-checked="${o.id === op.id}" class="opcao" data-acao="opcao" data-pid="${p.id}" data-oid="${o.id}">
           <span class="opcao-rot">${esc(o.rotulo)}${q ? ` <i class="opcao-q">${q}</i>` : ''}</span>
@@ -519,7 +585,7 @@ function iniciarApp() {
     const preco = p.de
       ? `<span class="preco"><s>${brl(p.de)}</s> ${brl(op.preco)}</span><span class="economia">Economize ${brl(p.de - op.preco)}</span>`
       : `<span class="preco">${brl(op.preco)}</span>${op.un ? `<span class="por-un">${brl(op.preco / op.un)} a unidade</span>` : ''}`;
-    return `<div class="produto-img" style="--tinta:${p.img.c || '#0B5BD3'}">${svgProduto(p.img)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
+    return `<div class="produto-img" style="--tinta:${p.img.c || '#0B5BD3'}">${svgProduto(p.img)}${p.cat !== 'combos' && estoqueDe(est, p.id) <= LIMITE_BAIXO ? `<span class="tag tag-ultimas">Últimas ${estoqueDe(est, p.id)} un.</span>` : p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
       <div class="produto-info">
         <h3>${esc(p.nome)}</h3>
         <p class="produto-desc">${esc(p.desc)}</p>
@@ -532,7 +598,7 @@ function iniciarApp() {
     const lista = $('#lista-produtos');
     const busca = estado.busca.trim();
     const cat = busca ? 'todos' : estado.categoria;
-    const achados = filtrarProdutos(busca, cat);
+    const achados = filtrarProdutos(busca, cat).filter((p) => produtoDisponivel(est, p));
     let html = '';
     if (busca) {
       html += `<p class="lista-info">${achados.length ? `${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'} para “${esc(busca)}”` : `Nada encontrado para “${esc(busca)}”. Tente “cerveja”, “gás” ou “gelo”.`}</p>`;
@@ -568,7 +634,7 @@ function iniciarApp() {
   }
 
   function renderCombos() {
-    $('#combos').innerHTML = PRODUTOS.filter((p) => p.cat === 'combos').map((p) => `
+    $('#combos').innerHTML = PRODUTOS.filter((p) => p.cat === 'combos' && produtoDisponivel(est, p)).map((p) => `
       <article class="combo" data-pid="${p.id}" style="--cor:${p.img.c}">
         <div class="combo-img">${svgProduto(p.img)}<span class="combo-off">-${Math.round((1 - p.preco / p.de) * 100)}%</span></div>
         <h3>${esc(p.nome)}</h3>
@@ -616,6 +682,11 @@ function iniciarApp() {
 
   function mudarQtd(chave, delta) {
     const antes = estado.carrinho[chave] || 0;
+    if (delta > 0 && !cabeNoEstoque(est, alterarQtd(estado.carrinho, chave, delta))) {
+      const it0 = acharItem(chave);
+      toast(it0 && it0.produto.cat !== 'combos' ? `Temos só ${estoqueDe(est, it0.produto.id)} un. de ${it0.produto.nome} agora` : 'Esse kit não tem estoque para mais um');
+      return;
+    }
     estado.carrinho = alterarQtd(estado.carrinho, chave, delta);
     salvarCarrinho();
     const it = acharItem(chave);
@@ -762,6 +833,14 @@ function iniciarApp() {
     gravar(CH.cliente, { nome: dados.nome.trim(), endereco: dados.endereco.trim(), complemento: dados.complemento.trim(), bairro: dados.bairro, pagamento: dados.pagamento });
 
     abrirLink(url);
+
+    if (temEstoque) {
+      const uso = consumoDoCarrinho(estado.carrinho);
+      est.qtd = est.qtd || {};
+      Object.keys(uso).forEach((pid) => { est.qtd[pid] = Math.max(0, estoqueDe(est, pid) - uso[pid]); });
+      est.historico = [{ quando: new Date().toISOString(), texto: `Pedido nº ${numero}: ` + Object.keys(uso).map((pid) => `−${uso[pid]} ${MAPA_PRODUTOS[pid].nome}`).join(', ') }].concat(est.historico || []).slice(0, 8);
+      window.Estoque.gravar(LOJA_ESTOQUE, est);
+    }
 
     estado.carrinho = {};
     salvarCarrinho();
@@ -1000,6 +1079,18 @@ function iniciarApp() {
 
   renderStatus();
   setInterval(() => { renderStatus(); if (estado.aba === 'carrinho') renderResumo(); }, 60000);
+
+  // O painel mudou o estoque: atualiza a vitrine na hora
+  if (temEstoque) window.Estoque.aoMudar(LOJA_ESTOQUE, (novo) => {
+    est = novo || { qtd: {} };
+    const tirados = ajustarCarrinhoAoEstoque();
+    salvarCarrinho();
+    renderCombos();
+    renderProdutos();
+    atualizarContadores();
+    if (estado.aba === 'carrinho') renderCarrinho();
+    if (tirados.length) toast([...new Set(tirados)].join(', ') + ' acabou e saiu do carrinho');
+  });
   atualizarInstalar();
   iniciarBanners();
 

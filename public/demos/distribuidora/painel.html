@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel de estoque · Maré Alta (demonstração)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E1A2B">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_painel.css">
+</head>
+<body class="painel-distribuidora">
+  <div class="layout">
+    <main class="painel">
+      <header class="p-topo">
+        <img src="icons/icon.svg" alt="" width="44" height="44">
+        <div>
+          <h1>Painel de estoque</h1>
+          <p>Maré Alta Distribuidora · só a equipe vê esta tela</p>
+        </div>
+      </header>
+
+      <p class="dica">Use <b>−</b> e <b>+</b> para mudar o estoque. Zerou, o produto sai do app. Pedido feito pelo app desconta sozinho. <span class="so-largo">Veja o app ao lado.</span><a class="so-estreito" href="index.html" target="_blank" rel="noopener">Abrir o app em outra aba</a></p>
+
+      <section aria-labelledby="h-avisos">
+        <h2 id="h-avisos">Precisa repor</h2>
+        <ul class="lista" id="avisos"></ul>
+      </section>
+
+      <section aria-labelledby="h-baixas" id="bloco-baixas" hidden>
+        <h2 id="h-baixas">Últimas baixas pelos pedidos</h2>
+        <ul class="lista" id="baixas"></ul>
+      </section>
+
+      <section aria-labelledby="h-estoque">
+        <h2 id="h-estoque">Estoque</h2>
+        <div id="estoque"></div>
+      </section>
+
+      <button type="button" class="restaurar" id="restaurar">Voltar ao estoque inicial</button>
+      <p class="rodape-p">Na distribuidora de verdade este painel abre no celular ou no computador do balcão, e o app muda para todos os clientes. Se a loja já usa um sistema de estoque, ligamos ele direto, sem digitar nada duas vezes.</p>
+    </main>
+
+    <aside class="vitrine" aria-label="App que o cliente vê">
+      <p class="vitrine-rotulo">O que o cliente vê</p>
+      <div class="aparelho"><iframe src="index.html" title="App da Maré Alta Distribuidora"></iframe></div>
+    </aside>
+  </div>
+  <div class="aviso-mudou" id="aviso" role="status" aria-live="polite"></div>
+
+  <script>window.SO_DADOS = true;</script>
+  <script src="../_estoque.js"></script>
+  <script src="app.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const novoEst = () => ({ qtd: {}, historico: [] });
+    let est = Estoque.ler(LOJA_ESTOQUE, novoEst());
+    est.qtd = est.qtd || {};
+
+    const produtos = PRODUTOS.filter((p) => p.cat !== 'combos');
+    const fardo = (p) => p.opcoes.find((o) => o.un && o.un > 1);
+
+    function situacao(n) {
+      if (n <= 0) return '<span class="selo-zero">Zerado: fora do app</span>';
+      if (n <= LIMITE_BAIXO) return '<span class="selo-baixo">Acabando</span>';
+      return 'No app';
+    }
+
+    function linha(p) {
+      const n = estoqueDe(est, p.id);
+      const f = fardo(p);
+      return `<li class="linha${n <= 0 ? ' acabou' : n <= LIMITE_BAIXO ? ' baixo' : ''}">
+        <div><b>${esc(p.nome)}</b><small>${situacao(n)}</small></div>
+        <div class="qtd" role="group" aria-label="Estoque de ${esc(p.nome)}">
+          <button type="button" data-pid="${p.id}" data-d="-1" aria-label="Tirar 1">−</button>
+          <output aria-live="polite">${n}</output>
+          <button type="button" data-pid="${p.id}" data-d="1" aria-label="Pôr 1">+</button>
+          ${f ? `<button type="button" data-pid="${p.id}" data-d="${f.un}" aria-label="Chegou 1 fardo de ${f.un}" title="Chegou 1 fardo">+${f.un}</button>` : ''}
+        </div>
+      </li>`;
+    }
+
+    function render() {
+      const baixos = produtos.filter((p) => estoqueDe(est, p.id) <= LIMITE_BAIXO)
+        .sort((a, b) => estoqueDe(est, a.id) - estoqueDe(est, b.id));
+      $('#avisos').innerHTML = baixos.length ? baixos.map(linha).join('') : '<li class="linha"><div><b>Tudo em dia</b><small>Nenhum produto acabando.</small></div></li>';
+
+      const h = est.historico || [];
+      $('#bloco-baixas').hidden = !h.length;
+      $('#baixas').innerHTML = h.map((x) => `<li class="linha"><div><b>${esc(x.texto.split(':')[0])}</b><small>${esc(x.texto.split(':').slice(1).join(':'))}</small></div></li>`).join('');
+
+      $('#estoque').innerHTML = CATEGORIAS.filter((c) => c.id !== 'combos').map((c) => `
+        <h3>${esc(c.nome)}</h3>
+        <ul class="lista">${produtos.filter((p) => p.cat === c.id).map(linha).join('')}</ul>`).join('');
+    }
+
+    let tAviso = 0;
+    function avisar(txt) {
+      const a = $('#aviso');
+      a.textContent = txt; a.classList.add('ver');
+      clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 2600);
+    }
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pid][data-d]');
+      if (!b) return;
+      const p = MAPA_PRODUTOS[b.dataset.pid];
+      const antes = estoqueDe(est, p.id);
+      const depois = Math.max(0, antes + Number(b.dataset.d));
+      est.qtd[p.id] = depois;
+      Estoque.gravar(LOJA_ESTOQUE, est);
+      const noAviso = !!b.closest('#avisos');
+      render();
+      if (antes > 0 && depois === 0) avisar(`${p.nome} zerou e saiu do app.`);
+      else if (antes === 0 && depois > 0) avisar(`${p.nome} voltou para o app.`);
+      // devolve o foco ao mesmo botão
+      const lista = noAviso ? '#avisos' : '#estoque';
+      const igual = document.querySelector(`${lista} [data-pid="${p.id}"][data-d="${b.dataset.d}"]`) || document.querySelector(`#estoque [data-pid="${p.id}"][data-d="${b.dataset.d}"]`);
+      if (igual) igual.focus();
+    });
+
+    $('#restaurar').addEventListener('click', () => {
+      est = novoEst();
+      Estoque.gravar(LOJA_ESTOQUE, est);
+      render();
+      avisar('Estoque de volta ao inicial.');
+    });
+
+    Estoque.aoMudar(LOJA_ESTOQUE, (novo) => {
+      est = novo || novoEst();
+      est.qtd = est.qtd || {};
+      render();
+    });
+    render();
+  })();
+  </script>
+  <script src="../_selo.js" data-demo="Painel de estoque"></script>
+</body>
+</html>

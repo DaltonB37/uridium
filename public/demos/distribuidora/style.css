@@ -561,3 +561,4 @@ main:focus { outline: none; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .check-anim path { stroke-dashoffset: 0; }
 }
+.tag.tag-ultimas { background: #C62828; color: #fff; }

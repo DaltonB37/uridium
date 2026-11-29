@@ -306,6 +306,35 @@ const SELOS = {
 /* =====================================================================
    Lógica pura (sem DOM) — testável no Node
    ===================================================================== */
+/* ---------------------------------------------------------------------
+   Estoque ao vivo: ingredientes e os itens que dependem de cada um.
+   No painel (painel.html), "acabou" num ingrediente tira do cardápio
+   todos os itens que levam ele.
+   --------------------------------------------------------------------- */
+const INGREDIENTES = [
+  { id: 'cheddar', nome: 'Cheddar', itens: ['smash-classico', 'cheddar-melt', 'combo-smash', 'combo-dupla'] },
+  { id: 'bacon', nome: 'Bacon', itens: ['brasa-bacon', 'cheddar-melt', 'combo-brasa'] },
+  { id: 'frango', nome: 'Frango', itens: ['frango-crocante', 'asinhas', 'iscas-frango'] },
+  { id: 'batata', nome: 'Batata', itens: ['batata-rustica', 'batata-brasa', 'combo-smash', 'combo-brasa', 'combo-dupla'] },
+  { id: 'cebola', nome: 'Cebola para onion rings', itens: ['onion-rings'] },
+  { id: 'grao-de-bico', nome: 'Massa do veggie', itens: ['veggie'] },
+  { id: 'limao', nome: 'Limão', itens: ['limonada', 'cha-gelado'] },
+  { id: 'laranja', nome: 'Laranja', itens: ['suco-laranja'] },
+  { id: 'sorvete', nome: 'Sorvete de creme', itens: ['brownie-sorvete', 'milkshake'] },
+  { id: 'brownie', nome: 'Brownie', itens: ['brownie-sorvete', 'brownie'] },
+  { id: 'morango', nome: 'Morango', itens: ['pote-morango'] },
+];
+const LOJA_ESTOQUE = 'brasa-e-pao';
+
+/* Itens fora do cardápio agora: os desligados um a um + os que usam ingrediente que acabou */
+function itensIndisponiveis(est) {
+  const fora = new Set();
+  const e = est || {};
+  Object.keys(e.itens || {}).forEach((id) => { if (e.itens[id] === false) fora.add(id); });
+  INGREDIENTES.forEach((g) => { if (e.ingredientes && e.ingredientes[g.id] === false) g.itens.forEach((id) => fora.add(id)); });
+  return fora;
+}
+
 function fmt(centavos) {
   const neg = centavos < 0;
   const v = Math.abs(Math.round(centavos));
@@ -574,7 +603,7 @@ if (typeof module !== 'undefined' && module.exports) {
 /* =====================================================================
    Interface
    ===================================================================== */
-if (typeof document !== 'undefined') (function () {
+if (typeof document !== 'undefined' && !window.SO_DADOS) (function () {
   const CHAVE = 'brasa-e-pao:v1';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -636,6 +665,26 @@ if (typeof document !== 'undefined') (function () {
 
   const status = () => statusLoja(new Date(), estado.forcar);
 
+  /* ---------------- Estoque ao vivo (vem do painel) ---------------- */
+  const temEstoque = typeof window.Estoque !== 'undefined';
+  let estoqueAtual = temEstoque ? window.Estoque.ler(LOJA_ESTOQUE) : {};
+  const foraAgora = () => itensIndisponiveis(estoqueAtual);
+  function aplicarEstoque(novo) {
+    estoqueAtual = novo || {};
+    const fora = foraAgora();
+    const saiu = estado.carrinho.filter((l) => fora.has(l.itemId));
+    if (saiu.length) {
+      estado.carrinho = estado.carrinho.filter((l) => !fora.has(l.itemId));
+      salvar();
+      const nomes = [...new Set(saiu.map((l) => getItem(l.itemId).nome))].join(', ');
+      toast(nomes + ' acabou e saiu da sacola.');
+    }
+    renderCardapio();
+    renderNaSacola();
+    if (typeof aposMudarCarrinho === 'function' && saiu.length) aposMudarCarrinho();
+    catAtual = null; spy();
+  }
+
   /* ---------------- Cabeçalho / status ---------------- */
   function renderStatus() {
     const st = status();
@@ -674,8 +723,10 @@ if (typeof document !== 'undefined') (function () {
     $('#cats').innerHTML = CATEGORIAS.map((c, i) =>
       `<a class="cat${i === 0 ? ' ativa' : ''}" href="#cat-${c.id}" data-cat="${c.id}"${i === 0 ? ' aria-current="true"' : ''}>${c.nome}</a>`).join('');
 
+    const fora = foraAgora();
     $('#cardapio').innerHTML = CATEGORIAS.map((c) => {
-      const itens = ITENS.filter((i) => i.cat === c.id);
+      const itens = ITENS.filter((i) => i.cat === c.id && !fora.has(i.id));
+      if (!itens.length) return '';
       return `<section class="secao" id="cat-${c.id}" aria-labelledby="h-${c.id}">
         <div class="secao-cabeca"><h2 id="h-${c.id}">${c.nome}</h2><p>${c.sub}</p></div>
         <ul class="itens">${itens.map((it) => `
@@ -776,6 +827,7 @@ if (typeof document !== 'undefined') (function () {
   function abrirItem(itemId, linha) {
     const item = getItem(itemId);
     if (!item) return;
+    if (foraAgora().has(itemId)) { toast(item.nome + ' acabou por hoje.'); return; }
     edicao = {
       item,
       uid: linha ? linha.uid : null,
@@ -1392,6 +1444,7 @@ if (typeof document !== 'undefined') (function () {
     ligarEventos();
     observarSelo();
     spy();
+    if (temEstoque) window.Estoque.aoMudar(LOJA_ESTOQUE, aplicarEstoque);
   }
   iniciar();
 })();

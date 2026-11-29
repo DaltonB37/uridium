@@ -1,0 +1,79 @@
+/* Painel de estoque das demos (lanchonete e distribuidora) */
+:root {
+  --fundo: #1A1412; --cartao: #241C19; --linha: #3A2E29; --texto: #F7EFE8; --suave: #B9A89C;
+  --destaque: #E0562E; --ok: #2FB36B; --perigo: #E0562E;
+  --titulo: 'Bowlby One', system-ui, sans-serif; --corpo: 'DM Sans', system-ui, sans-serif;
+}
+.painel-distribuidora {
+  --fundo: #0E1A2B; --cartao: #15253B; --linha: #24395A; --texto: #EEF4FB; --suave: #9DB0C8;
+  --destaque: #F5B301; --perigo: #F2635B;
+  --titulo: 'Bricolage Grotesque', system-ui, sans-serif; --corpo: 'Figtree', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.45 var(--corpo); }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; border-radius: 8px; }
+
+.layout { display: grid; min-height: 100dvh; }
+@media (min-width: 980px) {
+  .layout { grid-template-columns: minmax(380px, 460px) 1fr; }
+  .so-estreito, .dica a.so-estreito { display: none; }
+}
+@media (max-width: 979px) {
+  .vitrine, .so-largo { display: none; }
+}
+
+.painel { padding: 20px 18px 96px; max-width: 560px; width: 100%; margin: 0 auto; }
+.p-topo { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.p-topo h1 { font: 400 22px/1.1 var(--titulo); margin: 0; letter-spacing: .01em; }
+.painel-distribuidora .p-topo h1 { font-weight: 800; }
+.p-topo p { margin: 2px 0 0; color: var(--suave); font-size: 14px; }
+.p-topo img { border-radius: 12px; }
+
+.dica { background: var(--cartao); border: 1px solid var(--linha); border-left: 4px solid var(--destaque); border-radius: 12px; padding: 12px 14px; font-size: 15px; margin: 0 0 18px; }
+.dica a { display: inline-block; margin-top: 6px; color: var(--texto); font-weight: 700; }
+
+h2 { font-size: 17px; margin: 22px 0 8px; }
+h3 { font-size: 13px; color: var(--suave); margin: 16px 0 6px; font-weight: 500; }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 10px 12px; transition: opacity .2s, border-color .2s; }
+.linha b { display: block; font-weight: 700; }
+.linha small { display: block; color: var(--suave); font-size: 13px; }
+.linha.acabou { border-color: color-mix(in srgb, var(--perigo) 60%, transparent); }
+.linha.acabou b { color: var(--suave); text-decoration: line-through; text-decoration-color: var(--perigo); }
+.linha.baixo { border-color: color-mix(in srgb, var(--destaque) 70%, transparent); }
+
+/* Chave Tem / Acabou */
+[role="switch"] { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 4px; flex-shrink: 0; }
+.chave { width: 46px; height: 26px; border-radius: 99px; background: var(--perigo); position: relative; transition: background .2s; }
+.chave span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+[aria-checked="true"] .chave { background: var(--ok); }
+[aria-checked="true"] .chave span { transform: translateX(20px); }
+.chave-txt { width: 52px; font-size: 14px; font-weight: 700; }
+
+/* Contador de quantidade (distribuidora) */
+.qtd { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.qtd button { all: unset; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--linha); font-size: 20px; font-weight: 700; }
+.qtd button:hover { background: color-mix(in srgb, var(--linha) 70%, var(--texto)); }
+.qtd output { min-width: 40px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.selo-baixo { color: var(--destaque); font-weight: 700; }
+.selo-zero { color: var(--perigo); font-weight: 700; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.acoes button, .restaurar { all: unset; cursor: pointer; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--linha); background: var(--cartao); font-size: 14px; font-weight: 700; }
+.acoes button:hover, .restaurar:hover { border-color: var(--destaque); }
+.restaurar { display: block; margin-top: 24px; }
+.rodape-p { color: var(--suave); font-size: 13px; margin-top: 14px; }
+
+/* Cardápio/catálogo ao lado, dentro de um celular */
+.vitrine { position: sticky; top: 0; height: 100dvh; display: grid; place-items: center; align-content: center; gap: 10px; background: radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--destaque) 18%, transparent), transparent 70%); border-left: 1px solid var(--linha); }
+.vitrine-rotulo { margin: 0; color: var(--suave); font-size: 14px; }
+.aparelho { width: 390px; height: min(800px, calc(100dvh - 80px)); border-radius: 40px; border: 10px solid #000; background: #000; overflow: hidden; box-shadow: 0 30px 80px -20px #000c; }
+.aparelho iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+
+.aviso-mudou { position: fixed; left: 50%; bottom: 20px; translate: -50% 20px; opacity: 0; background: var(--texto); color: var(--fundo); padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; transition: opacity .25s, translate .25s; pointer-events: none; max-width: calc(100vw - 32px); z-index: 10; }
+.aviso-mudou.ver { opacity: 1; translate: -50% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chave, .chave span, .aviso-mudou, .linha { transition: none; }
+}

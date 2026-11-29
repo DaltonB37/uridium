@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel da cozinha · Brasa &amp; Pão (demonstração)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1A1412">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_painel.css">
+</head>
+<body class="painel-lanchonete">
+  <div class="layout">
+    <main class="painel">
+      <header class="p-topo">
+        <img src="img/logo.svg" alt="" width="44" height="44">
+        <div>
+          <h1>Painel da cozinha</h1>
+          <p>Brasa &amp; Pão · só a equipe vê esta tela</p>
+        </div>
+      </header>
+
+      <p class="dica">Toque em <b>Acabou</b> num ingrediente: os pratos que levam ele saem do cardápio na hora. <span class="so-largo">Veja o cardápio ao lado.</span><a class="so-estreito" href="index.html?aberto=1" target="_blank" rel="noopener">Abrir o cardápio em outra aba</a></p>
+
+      <section aria-labelledby="h-ing">
+        <h2 id="h-ing">Ingredientes</h2>
+        <ul class="lista" id="ingredientes"></ul>
+      </section>
+
+      <section aria-labelledby="h-itens">
+        <h2 id="h-itens">Pratos, um por um</h2>
+        <div id="itens"></div>
+      </section>
+
+      <button type="button" class="restaurar" id="restaurar">Voltar tudo ao normal</button>
+      <p class="rodape-p">Na loja de verdade este painel abre no celular do dono, como um aplicativo, e o cardápio muda para todos os clientes.</p>
+    </main>
+
+    <aside class="vitrine" aria-label="Cardápio que o cliente vê">
+      <p class="vitrine-rotulo">O que o cliente vê</p>
+      <div class="aparelho"><iframe src="index.html?aberto=1" title="Cardápio da Brasa &amp; Pão" loading="lazy"></iframe></div>
+    </aside>
+  </div>
+  <div class="aviso-mudou" id="aviso" role="status" aria-live="polite"></div>
+
+  <script>window.SO_DADOS = true;</script>
+  <script src="../_estoque.js"></script>
+  <script src="app.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let est = Estoque.ler(LOJA_ESTOQUE, { ingredientes: {}, itens: {} });
+    est.ingredientes = est.ingredientes || {}; est.itens = est.itens || {};
+
+    const chave = (ligado) => `<span class="chave" aria-hidden="true"><span></span></span><span class="chave-txt">${ligado ? 'Tem' : 'Acabou'}</span>`;
+
+    function render() {
+      $('#ingredientes').innerHTML = INGREDIENTES.map((g) => {
+        const tem = est.ingredientes[g.id] !== false;
+        const pratos = g.itens.map((id) => getItem(id).nome).join(', ');
+        return `<li class="linha${tem ? '' : ' acabou'}">
+          <div><b>${esc(g.nome)}</b><small>${tem ? 'Usado em' : 'Fora do cardápio'}: ${esc(pratos)}</small></div>
+          <button type="button" role="switch" aria-checked="${tem}" data-ing="${g.id}" aria-label="${esc(g.nome)}">${chave(tem)}</button>
+        </li>`;
+      }).join('');
+
+      const fora = itensIndisponiveis(est);
+      $('#itens').innerHTML = CATEGORIAS.map((c) => `
+        <h3>${esc(c.nome)}</h3>
+        <ul class="lista">${ITENS.filter((i) => i.cat === c.id).map((it) => {
+          const manual = est.itens[it.id] !== false;
+          const porIng = manual && fora.has(it.id);
+          return `<li class="linha${fora.has(it.id) ? ' acabou' : ''}">
+            <div><b>${esc(it.nome)}</b><small>${porIng ? 'Fora: falta ingrediente' : fmt(it.preco)}</small></div>
+            <button type="button" role="switch" aria-checked="${manual}" data-item="${it.id}" aria-label="${esc(it.nome)}">${chave(manual)}</button>
+          </li>`;
+        }).join('')}</ul>`).join('');
+    }
+
+    let tAviso = 0;
+    function avisar(txt) {
+      const a = $('#aviso');
+      a.textContent = txt; a.classList.add('ver');
+      clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 2600);
+    }
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[role="switch"]');
+      if (!b) return;
+      const ligado = b.getAttribute('aria-checked') !== 'true';
+      if (b.dataset.ing) {
+        est.ingredientes[b.dataset.ing] = ligado;
+        const g = INGREDIENTES.find((x) => x.id === b.dataset.ing);
+        avisar(ligado ? `${g.nome} chegou: os pratos voltaram ao cardápio.` : `${g.nome} acabou: ${g.itens.length} prato(s) saíram do cardápio.`);
+      } else {
+        est.itens[b.dataset.item] = ligado;
+        avisar(`${getItem(b.dataset.item).nome} ${ligado ? 'voltou ao' : 'saiu do'} cardápio.`);
+      }
+      Estoque.gravar(LOJA_ESTOQUE, est);
+      render();
+      const novo = document.querySelector(`[data-${b.dataset.ing ? 'ing' : 'item'}="${b.dataset.ing || b.dataset.item}"]`);
+      if (novo) novo.focus();
+    });
+
+    $('#restaurar').addEventListener('click', () => {
+      est = { ingredientes: {}, itens: {} };
+      Estoque.gravar(LOJA_ESTOQUE, est);
+      render();
+      avisar('Tudo de volta ao cardápio.');
+    });
+
+    Estoque.aoMudar(LOJA_ESTOQUE, (novo) => {
+      est = novo || { ingredientes: {}, itens: {} };
+      est.ingredientes = est.ingredientes || {}; est.itens = est.itens || {};
+      render();
+    });
+    render();
+  })();
+  </script>
+  <script src="../_selo.js" data-demo="Painel de estoque"></script>
+</body>
+</html>

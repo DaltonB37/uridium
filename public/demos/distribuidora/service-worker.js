@@ -1,5 +1,5 @@
 /* Service worker da Maré Alta: guarda os arquivos do app para abrir mesmo sem internet. */
-const VERSAO = 'mare-alta-v1';
+const VERSAO = 'mare-alta-v2';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ const ARQUIVOS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  '../_selo.js'
+  '../_selo.js',
+  '../_estoque.js'
 ];
 
 self.addEventListener('install', (e) => {
