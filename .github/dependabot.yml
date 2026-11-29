@@ -1,0 +1,16 @@
+# Atualizações automáticas: o GitHub abre um pedido de mudança quando sai correção para
+# as peças que o site usa (npm) ou para as etapas de publicação (actions). Uma vez por semana.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pecas-do-site:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
