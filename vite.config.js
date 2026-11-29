@@ -35,4 +35,6 @@ const regrasDeSeguranca = {
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), regrasDeSeguranca],
+  // duas páginas: o site atual (index.html) e a prévia da versão 2.0 (v2.html)
+  build: { rollupOptions: { input: { main: "index.html", v2: "v2.html" } } },
 })
