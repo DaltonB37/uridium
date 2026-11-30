@@ -517,3 +517,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(3px); }
   .faixa-trilho { animation: none; }
   .hero-bike, .hero-bike .roda-raios, .hero-chao, .ponto { animation: none !important; }
 }
+
+/* Fotos reais */
+.bike-foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; background: #1b1f24; position: relative; z-index: 1; }
+.comp-arte .bike-foto { border-radius: 10px; }

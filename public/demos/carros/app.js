@@ -31,7 +31,7 @@ const CARROS = [
   {
     id: 'corolla-xei-2021', marca: 'Toyota', modelo: 'Corolla', versao: 'XEi 2.0', tipo: 'sedan',
     ano: 2021, anoModelo: 2022, km: 61000, cambio: 'Automático', cambioDet: 'Automático CVT, 10 marchas simuladas',
-    combustivel: 'Flex', cor: 'Preto Eclipse', hex: '#1E2124', preco: 129900, motor: '2.0 16V · 177 cv', portas: 4, placa: 7,
+    combustivel: 'Flex', cor: 'Azul Celestite', hex: '#6F8FB5', preco: 129900, motor: '2.0 16V · 177 cv', portas: 4, placa: 7,
     selos: ['Único dono', 'Revisado na Toyota'],
     opcionais: ['Central multimídia 9"', 'Android Auto e CarPlay', 'Bancos em couro', 'Ar digital', 'Câmera de ré', '7 airbags', 'Piloto automático'],
     desc: 'Sedã mais vendido do segmento, com todas as revisões feitas na concessionária e manual com carimbos. Rodou quase só estrada entre Vila Velha e Guarapari.',
@@ -39,7 +39,7 @@ const CARROS = [
   {
     id: 'compass-longitude-2022', marca: 'Jeep', modelo: 'Compass', versao: 'Longitude 1.3 T270', tipo: 'suv',
     ano: 2022, anoModelo: 2022, km: 44800, cambio: 'Automático', cambioDet: 'Automático de 6 marchas',
-    combustivel: 'Flex', cor: 'Cinza Granite', hex: '#7C8288', preco: 149900, motor: '1.3 Turbo · 185 cv', portas: 4, placa: 2,
+    combustivel: 'Flex', cor: 'Prata Billet', hex: '#BFC3C7', preco: 149900, motor: '1.3 Turbo · 185 cv', portas: 4, placa: 2,
     selos: ['Revisado', 'Garantia de fábrica'],
     opcionais: ['Teto solar', 'Painel digital', 'Multimídia 10"', 'Frenagem autônoma', 'Faróis full LED', 'Chave presencial', 'Rodas aro 18'],
     desc: 'SUV médio com motor turbo econômico e acabamento de carro bem mais caro. Pneus novos e revisão de 40 mil km feita.',
@@ -47,7 +47,7 @@ const CARROS = [
   {
     id: 'onix-lt-2022', marca: 'Chevrolet', modelo: 'Onix', versao: 'LT 1.0 Turbo', tipo: 'hatch',
     ano: 2022, anoModelo: 2022, km: 38500, cambio: 'Automático', cambioDet: 'Automático de 6 marchas',
-    combustivel: 'Flex', cor: 'Branco Summit', hex: '#EEEEEA', preco: 79900, motor: '1.0 Turbo · 116 cv', portas: 4, placa: 1,
+    combustivel: 'Flex', cor: 'Cinza Satin Steel', hex: '#5E646B', preco: 79900, motor: '1.0 Turbo · 116 cv', portas: 4, placa: 1,
     selos: ['Único dono', 'Revisado'],
     opcionais: ['MyLink com Android Auto e CarPlay', 'Wi-Fi nativo', 'Ar-condicionado', '6 airbags', 'Sensor de ré', 'Controle de estabilidade'],
     desc: 'O primeiro carro ideal: econômico, automático e barato de manter. Uma dona só, sempre na garagem, com manual e chave reserva.',
@@ -63,7 +63,7 @@ const CARROS = [
   {
     id: 't-cross-highline-2022', marca: 'Volkswagen', modelo: 'T-Cross', versao: 'Highline 1.4 TSI', tipo: 'suv',
     ano: 2022, anoModelo: 2023, km: 35200, cambio: 'Automático', cambioDet: 'Automático de 6 marchas',
-    combustivel: 'Flex', cor: 'Azul Biscay', hex: '#2F4E7A', preco: 134900, motor: '1.4 TSI · 150 cv', portas: 4, placa: 9,
+    combustivel: 'Flex', cor: 'Vermelho Sunset', hex: '#C62B30', preco: 134900, motor: '1.4 TSI · 150 cv', portas: 4, placa: 9,
     selos: ['Único dono', 'Laudo aprovado'],
     opcionais: ['Painel digital Active Info', 'Teto solar panorâmico', 'Bancos em couro', 'Multimídia VW Play', 'Sensores de estacionamento', 'Faróis full LED'],
     desc: 'Versão topo de linha, com o motor mais forte da família. Banco traseiro corrediço e porta-malas enorme para quem tem criança.',
@@ -71,7 +71,7 @@ const CARROS = [
   {
     id: 'hb20-comfort-2021', marca: 'Hyundai', modelo: 'HB20', versao: 'Comfort 1.0', tipo: 'hatch',
     ano: 2021, anoModelo: 2021, km: 52300, cambio: 'Manual', cambioDet: 'Manual de 5 marchas',
-    combustivel: 'Flex', cor: 'Prata Sand', hex: '#B9BBB8', preco: 62900, motor: '1.0 12V · 80 cv', portas: 4, placa: 3,
+    combustivel: 'Flex', cor: 'Branco Atlas', hex: '#F1F1EE', preco: 62900, motor: '1.0 12V · 80 cv', portas: 4, placa: 3,
     selos: ['Revisado', 'IPVA 2026 pago'],
     opcionais: ['Multimídia 8"', 'Ar-condicionado', 'Direção elétrica', 'Vidros e travas elétricas', 'Sensor de ré'],
     desc: 'Hatch econômico de verdade, perfeito para o dia a dia na cidade. Pneus em ótimo estado e revisão recente de embreagem.',
@@ -87,7 +87,7 @@ const CARROS = [
   {
     id: 'kicks-sv-2021', marca: 'Nissan', modelo: 'Kicks', versao: 'SV 1.6', tipo: 'suv',
     ano: 2021, anoModelo: 2022, km: 58700, cambio: 'Automático', cambioDet: 'Automático CVT',
-    combustivel: 'Flex', cor: 'Prata Classic', hex: '#A7ABAE', preco: 94900, motor: '1.6 16V · 114 cv', portas: 4, placa: 6,
+    combustivel: 'Flex', cor: 'Laranja Monarca', hex: '#D9672A', preco: 94900, motor: '1.6 16V · 114 cv', portas: 4, placa: 6,
     selos: ['Revisado'],
     opcionais: ['Multimídia 8"', 'Câmera de ré', 'Ar digital', 'Chave presencial', 'Controle de estabilidade', 'Rodas de liga'],
     desc: 'SUV compacto confortável e econômico, com câmbio CVT suave no trânsito da Terceira Ponte. Ótimo custo-benefício.',
@@ -103,7 +103,7 @@ const CARROS = [
   {
     id: 'onix-plus-premier-2023', marca: 'Chevrolet', modelo: 'Onix Plus', versao: 'Premier 1.0 Turbo', tipo: 'sedan',
     ano: 2023, anoModelo: 2023, km: 29400, cambio: 'Automático', cambioDet: 'Automático de 6 marchas',
-    combustivel: 'Flex', cor: 'Prata Switchblade', hex: '#BFC2C4', preco: 96900, motor: '1.0 Turbo · 116 cv', portas: 4, placa: 0,
+    combustivel: 'Flex', cor: 'Branco Summit', hex: '#EEEEEA', preco: 96900, motor: '1.0 Turbo · 116 cv', portas: 4, placa: 0,
     selos: ['Baixa km', 'Garantia de fábrica'],
     opcionais: ['Bancos em couro', 'Carregador por indução', 'Alerta de ponto cego', 'Ar digital', 'Câmera de ré', 'Wi-Fi nativo'],
     desc: 'Sedã compacto completo, com porta-malas de 469 litros e consumo de carro popular. Ainda na garantia de fábrica.',
@@ -111,7 +111,7 @@ const CARROS = [
   {
     id: 'renegade-sport-2020', marca: 'Jeep', modelo: 'Renegade', versao: 'Sport 1.8', tipo: 'suv',
     ano: 2020, anoModelo: 2020, km: 71400, cambio: 'Automático', cambioDet: 'Automático de 6 marchas',
-    combustivel: 'Flex', cor: 'Verde Recon', hex: '#5B6A4E', preco: 82900, motor: '1.8 16V · 139 cv', portas: 4, placa: 2,
+    combustivel: 'Flex', cor: 'Vermelho Colorado', hex: '#C42A27', preco: 82900, motor: '1.8 16V · 139 cv', portas: 4, placa: 2,
     selos: ['Revisado'],
     opcionais: ['Multimídia 7"', 'Controle de tração', 'Ar-condicionado', 'Sensor de ré', 'Rodas de liga aro 16'],
     desc: 'O SUV de visual mais marcante da categoria, posição de dirigir alta e acabamento robusto. Correia e fluidos trocados.',
@@ -119,7 +119,7 @@ const CARROS = [
   {
     id: 'mobi-like-2022', marca: 'Fiat', modelo: 'Mobi', versao: 'Like 1.0', tipo: 'hatch',
     ano: 2022, anoModelo: 2022, km: 33100, cambio: 'Manual', cambioDet: 'Manual de 5 marchas',
-    combustivel: 'Flex', cor: 'Azul Jazz', hex: '#3B6FA6', preco: 52900, motor: '1.0 Fire · 75 cv', portas: 4, placa: 1,
+    combustivel: 'Flex', cor: 'Vermelho Montecarlo', hex: '#C3231F', preco: 52900, motor: '1.0 Fire · 75 cv', portas: 4, placa: 1,
     selos: ['Único dono', 'IPVA 2026 pago'],
     opcionais: ['Ar-condicionado', 'Direção elétrica', 'Vidros elétricos dianteiros', 'Rádio com Bluetooth'],
     desc: 'Compacto, fácil de estacionar e muito econômico: o mais barato do pátio. Ótimo para aplicativo ou primeiro carro.',
@@ -220,6 +220,11 @@ const FORMAS = {
 };
 
 let idSvg = 0;
+// Foto real de cada carro (Wikimedia Commons; créditos no rodapé).
+function fotoCarro(c, rotulo) {
+  return `<img class="foto-carro" src="fotos/${c.id}.jpg" alt="${esc(rotulo || nomeCarro(c))}" loading="lazy" decoding="async" width="960" height="540">`;
+}
+
 function svgCarro(tipo, hex, rotulo) {
   const f = FORMAS[tipo] || FORMAS.sedan;
   const id = `g${++idSvg}`;
@@ -347,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <article class="carro">
           <button type="button" class="carro-arte" data-abrir="${c.id}" aria-label="Ver ficha do ${esc(nome)}">
             <span class="carro-tipo">${TIPOS[c.tipo]}</span>
-            ${svgCarro(c.tipo, c.hex)}
+            ${fotoCarro(c, `${nomeCarro(c)}, cor ${c.cor}`)}
           </button>
           <div class="carro-corpo">
             <div>
@@ -449,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" class="mc-fechar" data-fechar aria-label="Fechar ficha">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
-        ${svgCarro(c.tipo, c.hex, `Ilustração do ${nomeCarro(c)} na cor ${c.cor}`)}
+        ${fotoCarro(c, `Foto do ${nomeCarro(c)} na cor ${c.cor}`)}
       </div>
       <div class="mc-corpo">
         <div>

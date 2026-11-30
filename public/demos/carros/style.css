@@ -509,3 +509,12 @@ dialog::backdrop { background: rgba(8, 9, 10, .7); -webkit-backdrop-filter: blur
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Fotos reais */
+.foto-carro { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #2a2e33; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.carro:hover .carro-arte .foto-carro { transform: scale(1.03); }
+.carro-arte { overflow: hidden; }
+.mc-topo .foto-carro { width: min(100%, 620px); margin: 0 auto; }
+.creditos-fotos { margin-top: 10px; font-size: 12px; opacity: .7; line-height: 1.5; }
+.creditos-fotos a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .foto-carro { transition: none; } }

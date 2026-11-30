@@ -26,70 +26,70 @@ const MODELOS = [
     id: 'urbana-350', nome: 'Raio Urbana 350', cat: 'Urbana', forma: 'urbana', preco: 649000,
     selos: ['Para o dia a dia'], motor: 350, vel: 32, autonomia: 60, bateria: '36 V · 13 Ah (468 Wh)',
     peso: 24, recarga: '5 a 6 h', aro: '700c', extra: 'Paralamas, bagageiro e farol de LED',
-    cores: [{ nome: 'Lima', hex: '#C8F542' }, { nome: 'Grafite', hex: '#4A525B' }, { nome: 'Branco gelo', hex: '#E6ECEE' }],
+    cores: [{ nome: 'Grafite', hex: '#4A525B' }],
     desc: 'A bike para trocar o carro no trajeto de casa ao trabalho. Posição confortável, 5 níveis de assistência e bateria que sai do quadro para carregar em casa ou no escritório.',
   },
   {
     id: 'orla', nome: 'Raio Orla', cat: 'Urbana', forma: 'baixo', preco: 529000,
     selos: ['Quadro baixo', 'Novidade'], motor: 250, vel: 32, autonomia: 50, bateria: '36 V · 10,4 Ah (374 Wh)',
     peso: 22, recarga: '4 a 5 h', aro: '26"', extra: 'Cestinha, paralamas e descanso lateral',
-    cores: [{ nome: 'Turquesa', hex: '#1FC8B9' }, { nome: 'Coral', hex: '#FF7A59' }, { nome: 'Areia', hex: '#D8C6A2' }],
+    cores: [{ nome: 'Branco gelo', hex: '#E6ECEE' }],
     desc: 'Quadro baixo para subir e descer sem levantar a perna, de vestido ou de terno. Feita para passear pela orla e resolver a vida no bairro com a cestinha cheia.',
   },
   {
     id: 'dobra-20', nome: 'Raio Dobra 20', cat: 'Dobrável', forma: 'dobravel', preco: 479000,
     selos: ['Cabe no porta-malas'], motor: 250, vel: 32, autonomia: 40, bateria: '36 V · 7,8 Ah (281 Wh)',
     peso: 18, recarga: '3 a 4 h', aro: '20"', extra: 'Dobra no meio e no guidão',
-    cores: [{ nome: 'Amarelo', hex: '#FFC83D' }, { nome: 'Preto fosco', hex: '#2A2F34' }, { nome: 'Prata', hex: '#B9C0C7' }],
+    cores: [{ nome: 'Preto fosco', hex: '#2A2F34' }],
     desc: 'Dobra em poucos segundos e vai no porta-malas, no elevador ou embaixo da mesa. Ótima para quem mora em apartamento pequeno ou combina carro e bike.',
   },
   {
     id: 'dobra-pro', nome: 'Raio Dobra Pro', cat: 'Dobrável', forma: 'dobravel', preco: 699000,
     selos: ['Bateria maior'], motor: 350, vel: 32, autonomia: 70, bateria: '48 V · 10,4 Ah (499 Wh)',
     peso: 20, recarga: '4 a 5 h', aro: '20"', extra: 'Freio a disco hidráulico e suspensão no garfo',
-    cores: [{ nome: 'Azul elétrico', hex: '#3D7BFF' }, { nome: 'Verde menta', hex: '#8EE6C4' }, { nome: 'Grafite', hex: '#4A525B' }],
+    cores: [{ nome: 'Prata', hex: '#B9C0C7' }],
     desc: 'A dobrável para quem roda bastante: bateria de 48 V, freio hidráulico e suspensão para encarar o calçamento irregular sem sentir no punho.',
   },
   {
     id: 'carga', nome: 'Raio Carga Longtail', cat: 'Cargo', forma: 'cargo', preco: 1190000,
     selos: ['Leva garupa ou entregas'], motor: 350, vel: 32, autonomia: 65, bateria: '48 V · 14 Ah (672 Wh)',
     peso: 33, recarga: '6 a 7 h', aro: '24"', extra: 'Bagageiro longo para até 150 kg no total (ciclista + carga)',
-    cores: [{ nome: 'Laranja', hex: '#FF8A2B' }, { nome: 'Verde-oliva', hex: '#8A9A3E' }, { nome: 'Grafite', hex: '#4A525B' }],
+    cores: [{ nome: 'Grafite', hex: '#4A525B' }],
     desc: 'Bagageiro comprido para levar a criança na cadeirinha, as compras da semana ou as entregas do seu negócio. Rodas menores deixam o centro de gravidade baixo e a bike estável.',
   },
   {
     id: 'trilha-29', nome: 'Raio Trilha 29', cat: 'Trilha', forma: 'mtb', preco: 899000,
     selos: ['Suspensão dianteira'], motor: 350, vel: 32, autonomia: 80, bateria: '48 V · 14 Ah (672 Wh)',
     peso: 23, recarga: '5 a 6 h', aro: '29"', extra: 'Câmbio de 9 marchas e pneus de cravo',
-    cores: [{ nome: 'Petróleo', hex: '#1F8A99' }, { nome: 'Vermelho', hex: '#E8453C' }, { nome: 'Preto', hex: '#30353A' }],
+    cores: [{ nome: 'Laranja', hex: '#FF8A2B' }],
     desc: 'Para quem quer subir o Morro do Moreno pedalando e ainda voltar para casa com bateria. Garfo com suspensão, pneus de cravo e motor que ajuda de verdade na subida.',
   },
   {
     id: 'trilha-full', nome: 'Raio Trilha Full', cat: 'Trilha', forma: 'full', preco: 1490000,
     selos: ['Suspensão total'], motor: 350, vel: 32, autonomia: 90, bateria: '48 V · 17,5 Ah (840 Wh)',
     peso: 26, recarga: '6 a 7 h', aro: '29"', extra: 'Suspensão dianteira e traseira, freios hidráulicos de 4 pistões',
-    cores: [{ nome: 'Lima', hex: '#C8F542' }, { nome: 'Titânio', hex: '#7D8791' }],
+    cores: [{ nome: 'Vermelho', hex: '#E8453C' }],
     desc: 'Topo de linha para trilha: suspensão na frente e atrás, a maior bateria da loja e freios fortes para as descidas de terra da região serrana.',
   },
   {
     id: 'fat', nome: 'Raio Fat Areia', cat: 'Trilha', forma: 'fat', preco: 849000,
     selos: ['Pneu de 4 polegadas'], motor: 350, vel: 32, autonomia: 60, bateria: '48 V · 13 Ah (624 Wh)',
     peso: 29, recarga: '5 a 6 h', aro: '26" × 4"', extra: 'Pneus largos para areia firme, terra e paralelepípedo',
-    cores: [{ nome: 'Areia', hex: '#D8C6A2' }, { nome: 'Laranja', hex: '#FF8A2B' }, { nome: 'Preto', hex: '#30353A' }],
+    cores: [{ nome: 'Preto', hex: '#30353A' }],
     desc: 'Pneus gordos que passam por cima de buraco, paralelepípedo e areia firme. Chama atenção por onde passa e é muito estável, mesmo para quem está voltando a pedalar.',
   },
   {
     id: 'kick-85', nome: 'Patinete Raio Kick 8.5', cat: 'Patinete', forma: 'patinete', preco: 269000,
     selos: ['Dobra em segundos'], motor: 350, vel: 25, autonomia: 25, bateria: '36 V · 7,8 Ah (281 Wh)',
     peso: 14, recarga: '4 a 5 h', aro: '8,5"', extra: 'Pneus maciços (não furam) e farol de LED',
-    cores: [{ nome: 'Preto', hex: '#30353A' }, { nome: 'Branco', hex: '#E6ECEE' }, { nome: 'Lima', hex: '#C8F542' }],
+    cores: [{ nome: 'Prata', hex: '#B9C0C7' }],
     desc: 'Leve, dobrável e sem pneu para furar. Perfeito para o “último quilômetro”: do ponto de ônibus ao trabalho, ou do prédio até a padaria.',
   },
   {
     id: 'kick-max', nome: 'Patinete Raio Kick Max 10', cat: 'Patinete', forma: 'patineteMax', preco: 459000,
     selos: ['Suspensão dupla'], motor: 500, vel: 32, autonomia: 45, bateria: '48 V · 13 Ah (624 Wh)',
     peso: 21, recarga: '6 a 7 h', aro: '10"', extra: 'Suspensão na frente e atrás, freio a disco e seta',
-    cores: [{ nome: 'Grafite', hex: '#4A525B' }, { nome: 'Turquesa', hex: '#1FC8B9' }],
+    cores: [{ nome: 'Branco', hex: '#E6ECEE' }],
     desc: 'Patinete parrudo, com rodas de 10 polegadas e suspensão dupla para rodar com conforto em trajetos maiores. Limitado a 32 km/h, como manda a regra.',
   },
 ];
@@ -253,6 +253,13 @@ const GEOM = {
   full: { R: [76, 138], F: [244, 138], r: 50, BB: [148, 144], ST: [138, 82], HT: [222, 62], HB: [228, 86], quadro: 'full', cravo: true, suspensao: true },
   fat: { R: [80, 138], F: [242, 138], r: 46, BB: [152, 142], ST: [138, 78], HT: [222, 64], HB: [228, 88], quadro: 'diamante', fat: true },
 };
+
+// Foto real de cada modelo (Unsplash). A demo mostra uma cor por modelo.
+function fotoBike(m, opts) {
+  opts = opts || {};
+  const alt = opts.titulo ? `${m.nome} na cor ${m.cores[0].nome}` : '';
+  return `<img class="bike-foto" src="fotos/${m.id}.jpg" alt="${escaparHtml(alt)}" loading="lazy" decoding="async" width="960" height="640">`;
+}
 
 function desenharBike(m, corIdx, opts) {
   opts = opts || {};
@@ -488,7 +495,7 @@ function desenharPatinete(m, C, Cesc) {
     return `<article class="card" data-id="${m.id}" style="--cor:${m.cores[ci].hex}">
       <button type="button" class="card-arte" data-abrir="${m.id}" aria-label="Ver detalhes de ${escaparHtml(m.nome)}">
         <span class="card-brilho" aria-hidden="true"></span>
-        ${desenharBike(m, ci)}
+        ${fotoBike(m)}
       </button>
       <div class="card-corpo">
         <div class="selos">${m.selos.map((s) => `<span class="selo">${escaparHtml(s)}</span>`).join('')}</div>
@@ -538,7 +545,7 @@ function desenharPatinete(m, C, Cesc) {
       const i = Number(corBtn.dataset.cor);
       estado.cor[id] = i;
       card.style.setProperty('--cor', m.cores[i].hex);
-      $('.card-arte', card).innerHTML = '<span class="card-brilho" aria-hidden="true"></span>' + desenharBike(m, i);
+      $('.card-arte', card).innerHTML = '<span class="card-brilho" aria-hidden="true"></span>' + fotoBike(m);
       $$('[data-cor]', card).forEach((b) => b.setAttribute('aria-pressed', String(b === corBtn)));
       $('.cor-nome', card).textContent = m.cores[i].nome;
       return;
@@ -586,7 +593,7 @@ function desenharPatinete(m, C, Cesc) {
       ['Aro', a.aro, b.aro, ['', '']],
       ['Destaque', a.extra, b.extra, ['', '']],
     ];
-    const col = (m) => `<th scope="col"><div class="comp-arte">${desenharBike(m, estado.cor[m.id] || 0)}</div><span>${escaparHtml(m.nome)}</span></th>`;
+    const col = (m) => `<th scope="col"><div class="comp-arte">${fotoBike(m)}</div><span>${escaparHtml(m.nome)}</span></th>`;
     $('#comp-tabela').innerHTML = `<table>
       <caption class="visualmente-oculto">Comparação entre ${escaparHtml(a.nome)} e ${escaparHtml(b.nome)}</caption>
       <thead><tr><td></td>${col(a)}${col(b)}</tr></thead>
@@ -646,7 +653,7 @@ function desenharPatinete(m, C, Cesc) {
     const m = MODELOS_POR_ID[estado.modal.id];
     const c = m.cores[estado.modal.cor];
     $('#modal-arte').style.setProperty('--cor', c.hex);
-    $('#modal-arte').innerHTML = desenharBike(m, estado.modal.cor, { titulo: true });
+    $('#modal-arte').innerHTML = fotoBike(m, { titulo: true });
     $('#modal-cor-nome').textContent = c.nome;
   }
   $('#modal-cores').addEventListener('change', (e) => {
