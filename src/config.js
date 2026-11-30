@@ -6,8 +6,8 @@ export const AGENCIA = {
   nome: 'Uridium',
   slogan: 'Sites que vendem pelo WhatsApp.',
   // Só números, com 55 + DDD. Ex.: '5527999998888'
-  whatsapp: '55XXXXXXXXXXX', // PREENCHER
-  email: '', // PREENCHER quando criar (ex.: o Gmail da agência). Vazio = não aparece no site
+  whatsapp: '5527992748728', // (27) 99274-8728
+  email: 'contato@uridium.com.br', // chega no Gmail da agência (roteamento do Cloudflare)
   instagram: 'https://www.instagram.com/agenciauridium/',
   youtube: 'https://www.youtube.com/@agenciauridium',
   threads: 'https://www.threads.com/@agenciauridium',

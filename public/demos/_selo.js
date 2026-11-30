@@ -5,7 +5,7 @@
 (function () {
   var AGENCIA = {
     nome: 'Uridium',          // nome da agência
-    whatsapp: '',                     // só números, ex.: '5527999998888' (vazio = o WhatsApp pergunta o contato)
+    whatsapp: '5527992748728',        // só números, ex.: '5527999998888' (vazio = o WhatsApp pergunta o contato)
     site: '../../',                   // volta para o site da agência
   };
 
