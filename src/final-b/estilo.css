@@ -1,0 +1,38 @@
+/* Versão final B · "Raio" */
+body { background: #06030E; }
+.hero-b { background: radial-gradient(70% 60% at 50% 0%, #4c1d9555, transparent 70%), #06030E; }
+.raios-b { position: absolute; inset: 0; z-index: -1; }
+.raios-b > * { width: 100%; height: 100%; }
+.hero-b::after { content: ''; position: absolute; inset: auto 0 0 0; height: 160px; background: linear-gradient(transparent, var(--color-espaco)); z-index: -1; pointer-events: none; }
+
+.titulo-b { font-size: clamp(2.3rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.04em; }
+.ramo-b { display: inline-flex; margin-top: .14em; font-size: .92em; color: #06210f !important; }
+
+.celular-b img { object-fit: cover; object-position: top; }
+
+/* passos ligados por uma linha */
+.marca-b { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #8B5CF6, #D946EF); font: 800 22px/1 var(--font-display); box-shadow: 0 14px 40px -12px #d946ef; }
+@media (min-width: 768px) {
+  .linha-b { position: relative; }
+  .linha-b::before { content: ''; position: absolute; left: 52px; right: 8%; top: 26px; height: 2px; background: linear-gradient(90deg, #d946ef, #25d366); opacity: .45; }
+}
+
+/* demos em blocos: os 2 primeiros maiores */
+.blocos-b { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bloco-b { border-radius: 26px !important; border: 1px solid #ffffff14; background: #110b20cc; padding: 14px; }
+.bloco-b.grande { grid-column: span 2; }
+.tela-b { border-radius: 16px; overflow: hidden; aspect-ratio: 390 / 420; background: #000; }
+.bloco-b.grande .tela-b { aspect-ratio: 390 / 300; }
+.tela-b img { width: 100%; height: auto; display: block; transition: transform .5s; }
+.bloco-b:hover .tela-b img { transform: translateY(-4%); }
+@media (max-width: 639px) { .bloco-b { grid-column: span 2; } .bloco-b .tela-b, .bloco-b.grande .tela-b { aspect-ratio: 390 / 330; } }
+@media (min-width: 1024px) {
+  .blocos-b { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bloco-b.grande .tela-b { aspect-ratio: 390 / 330; }
+  .tela-b { aspect-ratio: 390 / 470; }
+}
+
+.convite-b { background: #07040F; }
+.esfera-b { position: absolute; inset: 0; z-index: -1; opacity: .9; }
+.esfera-b > * { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .tela-b img { transition: none; } }

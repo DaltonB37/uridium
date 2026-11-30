@@ -39,7 +39,7 @@ function PreviaCelular({ projeto }) {
 
 
 /* Carrossel: no celular arrasta para o lado; no PC usa as setas. Sem biblioteca, só o rolar do navegador. */
-function Carrossel({ children, total, rotulo }) {
+export function Carrossel({ children, total, rotulo }) {
   const trilho = useRef(null)
   const [atual, setAtual] = useState(0)
   const [visiveis, setVisiveis] = useState(1)

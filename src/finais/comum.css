@@ -1,0 +1,12 @@
+/* Estilos em comum das versões finais */
+.cartao-luz { border-radius: 28px !important; border: 1px solid #ffffff14; background: #110b20cc; padding: 30px; height: 100%; }
+.cartao-luz.destaque { border-color: #8b5cf680; box-shadow: 0 30px 90px -40px #8b5cf6; }
+
+.dock { position: fixed; left: 50%; bottom: 16px; z-index: 50; display: flex; gap: 4px; padding: 6px; border-radius: 22px; background: #140d26e6; border: 1px solid #ffffff1f; backdrop-filter: blur(14px); box-shadow: 0 20px 50px -15px #000; translate: -50% 140%; opacity: 0; transition: translate .35s, opacity .35s; }
+.dock.ver { translate: -50% 0; opacity: 1; }
+.dock a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 58px; padding: 8px 6px 6px; border-radius: 16px; color: #C9C2DD; font-size: 11px; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
+.dock a:hover { background: #ffffff12; color: #fff; transform: translateY(-3px); }
+.dock a.zap { background: #25D366; color: #0C0816; }
+@media (prefers-reduced-motion: reduce) { .dock, .dock a { transition: none; } }
+
+.selo-nicho { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: #0c0816d9; color: #F5F3FF; font: 600 12px/1 var(--font-sans); backdrop-filter: blur(6px); }

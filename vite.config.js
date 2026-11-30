@@ -38,5 +38,5 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [react(), tailwindcss(), regrasDeSeguranca],
   // duas páginas: o site atual (index.html) e a prévia da versão 2.0 (v2.html)
-  build: { rollupOptions: { input: { main: "index.html", v2: "v2.html", v3: "v3.html", v4: "v4.html" } } },
+  build: { rollupOptions: { input: { main: "index.html", v4: "v4.html", finalA: "final-a.html", finalB: "final-b.html" } } },
 })
