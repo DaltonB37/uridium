@@ -1,0 +1,62 @@
+/* Páginas por serviço e cidade (geradas por scripts/gerar-paginas.mjs) */
+:root{--fundo:#07060B;--card:#110F1A;--borda:#241f36;--texto:#F5F3FF;--suave:#A1A1AA;--roxo:#8B5CF6;--magenta:#D946EF;--lilas:#c4b5fd;--zap:#25D366}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.2;letter-spacing:-.01em}
+a{color:var(--lilas)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--lilas);outline-offset:3px;border-radius:6px}
+.topo{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.topo img{display:block;height:32px;width:auto}
+.topo-zap{color:var(--texto);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--borda);padding:8px 14px;border-radius:999px}
+main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+main>section{max-width:760px;margin:56px 0 0}
+.abre{max-width:none!important;margin:24px 0 0!important;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.abre.so-texto{grid-template-columns:1fr;max-width:760px!important}
+.onde{font-size:14px;color:var(--suave);margin:0 0 14px}
+.onde a{color:var(--suave)}
+h1{font-size:clamp(32px,5vw,50px);margin:0 0 18px;font-weight:700}
+h2{font-size:24px;margin:0 0 12px;font-weight:600}
+h3{font-size:18px;margin:0 0 4px}
+.lead{font-size:19px;color:#ddd8ee;margin:0 0 20px;max-width:60ch}
+.preco{color:var(--suave);margin:0 0 26px}
+.preco strong{color:var(--texto);font-family:Sora,sans-serif;font-size:24px;margin-right:4px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.zap{display:inline-block;background:var(--zap);color:#04210f;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:999px}
+.zap:hover{filter:brightness(1.08)}
+.demo{color:var(--texto);font-weight:600;text-decoration:none;padding:13px 20px;border-radius:999px;border:1px solid var(--borda)}
+.demo:hover,.topo-zap:hover{border-color:var(--roxo)}
+.celular{justify-self:center;display:block;width:min(280px,70vw);border-radius:34px;padding:8px;background:linear-gradient(135deg,var(--roxo),var(--magenta));box-shadow:0 30px 80px -30px rgba(217,70,239,.55)}
+.celular img{display:block;width:100%;height:auto;border-radius:27px}
+p{max-width:68ch}
+.itens,.passos{padding-left:22px}
+.itens li,.passos li{margin:6px 0}
+.itens li::marker{color:var(--magenta)}
+.passos li::marker{color:var(--lilas);font-family:Sora,sans-serif;font-weight:600}
+.nota{color:var(--suave);font-size:15px}
+details{border-top:1px solid var(--borda);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--borda)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--suave);margin:10px 0 0}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:none}
+main>section:has(.planos){max-width:none}
+.plano{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:20px}
+.valor{font-family:Sora,sans-serif;font-size:26px;font-weight:700;margin:4px 0 0}
+.prazo{color:var(--suave);margin:0 0 10px;font-size:15px}
+.plano ul{padding-left:18px;margin:0;font-size:15px;color:#ddd8ee}
+.ramos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ramos a{display:block;text-decoration:none;color:var(--texto);border:1px solid var(--borda);border-radius:12px;padding:12px 14px}
+.ramos a:hover{border-color:var(--roxo)}
+.ramos span{display:block;color:var(--suave);font-size:15px}
+.final{border-top:1px solid var(--borda);padding-top:40px}
+.links{max-width:none!important;display:grid;grid-template-columns:1fr 1fr;gap:32px;font-size:15px;border-top:1px solid var(--borda);padding-top:32px}
+.links h2{font-size:17px}
+.links ul{padding-left:18px;margin:0;color:var(--suave)}
+.links li{margin:4px 0}
+.rodape{max-width:1080px;margin:0 auto;padding:28px 20px 48px;color:var(--suave);font-size:14px;border-top:1px solid var(--borda)}
+.rodape a{color:var(--suave);margin-right:14px}
+@media (max-width:760px){
+  .abre{grid-template-columns:1fr;gap:32px}
+  .celular{width:min(240px,64vw)}
+  .planos,.ramos,.links{grid-template-columns:1fr}
+  main>section{margin-top:44px}
+}

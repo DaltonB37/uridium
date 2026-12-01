@@ -404,11 +404,26 @@ export function ChamadaFinal() {
   )
 }
 
+const SERVICOS_PAGINAS = [
+  ['cardapio-digital/', 'Cardápio digital'],
+  ['site-para-barbearia/', 'Site para barbearia'],
+  ['app-de-pedidos-delivery/', 'App de pedidos'],
+  ['loja-virtual-de-roupas/', 'Loja virtual de roupas'],
+  ['site-para-clinica-de-estetica/', 'Site para clínica de estética'],
+  ['site-para-revenda-de-carros/', 'Site para revenda de carros'],
+  ['site-para-loja-de-bikes/', 'Site para loja de bikes'],
+  ['site-para-estudio-de-tatuagem/', 'Site para estúdio de tatuagem'],
+  ['criacao-de-sites-vila-velha/', 'Sites em Vila Velha'],
+  ['criacao-de-sites-vitoria/', 'Sites em Vitória'],
+  ['criacao-de-sites-serra/', 'Sites na Serra'],
+  ['criacao-de-sites-cariacica/', 'Sites em Cariacica'],
+]
+
 export function Rodape() {
   const ano = new Date().getFullYear()
   return (
     <footer className="border-t border-borda px-5 pb-28 pt-14 md:pb-14">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm text-suave">{AGENCIA.slogan} {AGENCIA.cidade}.</p>
@@ -420,6 +435,14 @@ export function Rodape() {
             <li><a className="hover:text-texto" href="#como-funciona">Como funciona</a></li>
             <li><a className="hover:text-texto" href="#planos">Planos e preços</a></li>
             <li><a className="hover:text-texto" href="#duvidas">Perguntas frequentes</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Serviços e cidades">
+          <p className="mb-3 font-semibold">Serviços</p>
+          <ul className="space-y-2 text-sm text-suave">
+            {SERVICOS_PAGINAS.map(([href, nome]) => (
+              <li key={href}><a className="hover:text-texto" href={href}>{nome}</a></li>
+            ))}
           </ul>
         </nav>
         <div>
