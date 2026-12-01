@@ -433,7 +433,12 @@ export function Rodape() {
           </ul>
         </div>
       </div>
-      <p className="mx-auto mt-12 max-w-6xl text-xs text-suave/70">© {ano} {AGENCIA.nome}. Todos os direitos reservados.</p>
+      <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 text-xs text-suave/70">
+        <p>© {ano} {AGENCIA.nome}. Todos os direitos reservados.</p>
+        <a className="hover:text-texto" href="privacidade.html">Política de privacidade</a>
+        <a className="hover:text-texto" href="lgpd.html">LGPD e seus dados</a>
+        <a className="hover:text-texto" href="seguranca.html">Segurança</a>
+      </div>
     </footer>
   )
 }

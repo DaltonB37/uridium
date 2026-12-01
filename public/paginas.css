@@ -1,0 +1,10 @@
+/* Estilo das páginas de texto (privacidade, LGPD, segurança) */
+body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;background:#0f0b1a;color:#e9e6f2}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:#c4b5fd}
+h1{font-size:28px;margin:0 0 4px;line-height:1.25}
+h2{font-size:19px;margin:32px 0 8px}
+.data{opacity:.7;margin:0 0 24px}
+ul{padding-left:20px}
+li{margin:4px 0}
+nav.outras{margin-top:40px;padding-top:20px;border-top:1px solid #2c2347;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
