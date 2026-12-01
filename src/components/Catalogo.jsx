@@ -38,7 +38,7 @@ function PreviaCelular({ projeto }) {
 }
 
 
-/* Carrossel: no celular arrasta para o lado; no PC usa as setas. Sem biblioteca, só o rolar do navegador. */
+/* Carrossel: arrasta para o lado (dedo ou mouse) ou usa as setas. Sem biblioteca, só o rolar do navegador. */
 export function Carrossel({ children, total, rotulo }) {
   const trilho = useRef(null)
   const [atual, setAtual] = useState(0)
@@ -67,6 +67,39 @@ export function Carrossel({ children, total, rotulo }) {
     t.scrollBy({ left: dir * passo * visiveis, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 
+  // No PC, o navegador não arrasta a rolagem com o mouse: faz isso à mão e depois encaixa no cartão mais próximo.
+  const arrastou = useRef(false)
+  const comecarArraste = (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    const t = trilho.current
+    const inicioX = e.clientX
+    const inicioLeft = t.scrollLeft
+    arrastou.current = false
+    const mover = (ev) => {
+      const dx = ev.clientX - inicioX
+      if (!arrastou.current && Math.abs(dx) < 6) return
+      if (!arrastou.current) { arrastou.current = true; t.classList.add('arrastando') }
+      t.scrollLeft = inicioLeft - dx
+    }
+    const soltar = () => {
+      window.removeEventListener('pointermove', mover)
+      window.removeEventListener('pointerup', soltar)
+      if (!arrastou.current) return
+      const item = t.querySelector('.item-carrossel')
+      const passo = item.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)
+      const alvo = Math.round(t.scrollLeft / passo) * passo
+      t.classList.remove('arrastando')
+      t.scrollTo({ left: alvo, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      setTimeout(() => { arrastou.current = false }, 0)
+    }
+    window.addEventListener('pointermove', mover)
+    window.addEventListener('pointerup', soltar)
+  }
+  // Depois de arrastar, o clique que vem junto não abre a demo nem o WhatsApp
+  const bloquearCliqueDoArraste = (e) => {
+    if (arrastou.current) { e.preventDefault(); e.stopPropagation() }
+  }
+
   const ultimo = Math.max(0, total - visiveis)
   const ate = Math.min(total, atual + visiveis)
   const seta = 'grid h-11 w-11 place-items-center rounded-full border border-borda bg-noite/80 transition hover:border-roxo disabled:opacity-30 disabled:hover:border-borda'
@@ -76,6 +109,9 @@ export function Carrossel({ children, total, rotulo }) {
       <div
         ref={trilho}
         onScroll={medir}
+        onPointerDown={comecarArraste}
+        onClickCapture={bloquearCliqueDoArraste}
+        onDragStart={(e) => e.preventDefault()}
         tabIndex={0}
         className="trilho-carrossel -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-2"
       >

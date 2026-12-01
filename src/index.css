@@ -219,6 +219,9 @@ details[open] .seta { rotate: 45deg; }
 /* Carrossel das demos */
 .trilho-carrossel { scrollbar-width: none; overscroll-behavior-x: contain; }
 .trilho-carrossel::-webkit-scrollbar { display: none; }
+@media (pointer: fine) { .trilho-carrossel { cursor: grab; } }
+.trilho-carrossel.arrastando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.trilho-carrossel.arrastando * { pointer-events: none; }
 .trilho-carrossel:focus-visible { outline: 2px solid var(--color-roxo, #8B5CF6); outline-offset: 4px; border-radius: 1.5rem; }
 .item-carrossel { flex: 0 0 84%; scroll-snap-align: start; }
 @media (min-width: 640px) { .item-carrossel { flex-basis: calc((100% - 1.25rem) / 2); } }
