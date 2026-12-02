@@ -392,46 +392,25 @@ const SERVICOS_PAGINAS = [
 
 export function Rodape() {
   const ano = new Date().getFullYear()
+  const link = 'inline-flex items-center gap-2 hover:text-texto'
   return (
-    <footer className="border-t border-borda px-5 pb-28 pt-14 md:pb-14">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="border-t border-borda px-5 pb-28 pt-12 md:pb-12">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div>
           <Logo />
-          <p className="mt-4 max-w-sm text-sm text-suave">{AGENCIA.slogan} {AGENCIA.cidade}.</p>
-          <p className="mt-3 max-w-sm text-xs leading-relaxed text-suave/70">Por que Uridium? É o nome de um metal que nunca existiu: nasceu em 1986 de um engano com o irídio, um dos metais mais raros da Terra, e virou a moeda mais valiosa dos jogos de nave. Um erro que virou raridade, como o negócio que ninguém consegue copiar.</p>
+          <p className="mt-3 max-w-sm text-sm text-suave">{AGENCIA.slogan} Grande Vitória, ES.</p>
         </div>
-        <nav aria-label="Rodapé">
-          <p className="mb-3 font-semibold">Navegue</p>
-          <ul className="space-y-2 text-sm text-suave">
-            <li><a className="hover:text-texto" href="#como-funciona">Como funciona</a></li>
-            <li><a className="hover:text-texto" href="#planos">Planos e preços</a></li>
-            <li><a className="hover:text-texto" href="#duvidas">Perguntas frequentes</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Serviços e cidades">
-          <p className="mb-3 font-semibold">Serviços</p>
-          <ul className="space-y-2 text-sm text-suave">
-            {SERVICOS_PAGINAS.map(([href, nome]) => (
-              <li key={href}><a className="hover:text-texto" href={href}>{nome}</a></li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="mb-3 font-semibold">Contato</p>
-          <ul className="space-y-2 text-sm text-suave">
-            <li><a className="inline-flex items-center gap-2 hover:text-texto" href={linkWhatsApp('Olá! Vim pelo site da Uridium.')} target="_blank" rel="noopener noreferrer"><IconeZap className="h-4 w-4" /> WhatsApp</a></li>
-            {AGENCIA.email && <li><a className="inline-flex items-center gap-2 hover:text-texto" href={`mailto:${AGENCIA.email}`}><Mail className="h-4 w-4" /> {AGENCIA.email}</a></li>}
-            <li><a className="inline-flex items-center gap-2 hover:text-texto" href={AGENCIA.instagram} target="_blank" rel="noopener noreferrer"><IconeInstagram /> Instagram</a></li>
-            <li><a className="inline-flex items-center gap-2 hover:text-texto" href={AGENCIA.youtube} target="_blank" rel="noopener noreferrer"><IconeYouTube /> YouTube</a></li>
-            <li><a className="inline-flex items-center gap-2 hover:text-texto" href={AGENCIA.threads} target="_blank" rel="noopener noreferrer"><IconeThreads /> Threads</a></li>
-          </ul>
-        </div>
+        <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-suave">
+          <li><a className={link} href={linkWhatsApp('Olá! Vim pelo site da Uridium.')} target="_blank" rel="noopener noreferrer"><IconeZap className="h-4 w-4" /> WhatsApp</a></li>
+          <li><a className={link} href={AGENCIA.instagram} target="_blank" rel="noopener noreferrer"><IconeInstagram /> Instagram</a></li>
+          <li><a className={link} href={AGENCIA.youtube} target="_blank" rel="noopener noreferrer"><IconeYouTube /> YouTube</a></li>
+          {AGENCIA.email && <li><a className={link} href={`mailto:${AGENCIA.email}`}><Mail className="h-4 w-4" /> {AGENCIA.email}</a></li>}
+        </ul>
       </div>
-      <div className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 text-xs text-suave/70">
-        <p>© {ano} {AGENCIA.nome}. Todos os direitos reservados.</p>
+      <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 border-t border-borda pt-6 text-xs text-suave/80">
+        <p>© {ano} {AGENCIA.nome}</p>
         <a className="hover:text-texto" href="privacidade.html">Política de privacidade</a>
-        <a className="hover:text-texto" href="lgpd.html">LGPD e seus dados</a>
-        <a className="hover:text-texto" href="seguranca.html">Segurança</a>
+        <a className="hover:text-texto" href="lgpd.html">LGPD</a>
       </div>
     </footer>
   )

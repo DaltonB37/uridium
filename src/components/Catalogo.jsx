@@ -71,6 +71,7 @@ export function Carrossel({ children, total, rotulo }) {
   const arrastou = useRef(false)
   const comecarArraste = (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return
+    e.preventDefault() // impede o navegador de "arrastar o link" e travar o carrossel
     const t = trilho.current
     const inicioX = e.clientX
     const inicioLeft = t.scrollLeft
@@ -87,7 +88,10 @@ export function Carrossel({ children, total, rotulo }) {
       if (!arrastou.current) return
       const item = t.querySelector('.item-carrossel')
       const passo = item.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)
-      const alvo = Math.round(t.scrollLeft / passo) * passo
+      // arrastou pouco já conta: vai para o próximo cartão no sentido do arraste
+      const andou = t.scrollLeft - inicioLeft
+      const pos = t.scrollLeft / passo
+      const alvo = (Math.abs(andou) < 40 ? Math.round(inicioLeft / passo) : andou > 0 ? Math.ceil(pos) : Math.floor(pos)) * passo
       t.classList.remove('arrastando')
       t.scrollTo({ left: alvo, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
       setTimeout(() => { arrastou.current = false }, 0)

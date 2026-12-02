@@ -220,6 +220,7 @@ details[open] .seta { rotate: 45deg; }
 .trilho-carrossel { scrollbar-width: none; overscroll-behavior-x: contain; }
 .trilho-carrossel::-webkit-scrollbar { display: none; }
 @media (pointer: fine) { .trilho-carrossel { cursor: grab; } }
+.trilho-carrossel a, .trilho-carrossel img { -webkit-user-drag: none; }
 .trilho-carrossel.arrastando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .trilho-carrossel.arrastando * { pointer-events: none; }
 .trilho-carrossel:focus-visible { outline: 2px solid var(--color-roxo, #8B5CF6); outline-offset: 4px; border-radius: 1.5rem; }
