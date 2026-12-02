@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.79.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",

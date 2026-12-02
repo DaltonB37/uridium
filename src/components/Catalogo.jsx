@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
 import {
   Check, ExternalLink, Circle, Scissors, Truck, Sandwich, Sparkles, Shirt, PenTool, QrCode,
   Clapperboard, Film, ChevronLeft, ChevronRight, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike,
@@ -38,105 +39,63 @@ function PreviaCelular({ projeto }) {
 }
 
 
-/* Carrossel: arrasta para o lado (dedo ou mouse) ou usa as setas. Sem biblioteca, só o rolar do navegador. */
+/* Carrossel: Embla (biblioteca pronta e testada) cuida do arraste com dedo e mouse, do encaixe e das setas. */
 export function Carrossel({ children, total, rotulo }) {
-  const trilho = useRef(null)
-  const [atual, setAtual] = useState(0)
-  const [visiveis, setVisiveis] = useState(1)
+  const [viewport, api] = useEmblaCarousel({
+    align: 'start',
+    containScroll: 'trimSnaps',
+    slidesToScroll: 'auto',
+    dragFree: false,
+    inViewThreshold: 0.6, // só conta como "visível" o cartão que aparece quase inteiro
+    duration: matchMediaSeguro('(prefers-reduced-motion: reduce)') ? 1 : 25,
+  })
+  const [faixa, setFaixa] = useState({ de: 1, ate: 1 })
+  const [pode, setPode] = useState({ voltar: false, avancar: false })
 
-  const medir = useCallback(() => {
-    const t = trilho.current
-    if (!t) return
-    const item = t.querySelector('.item-carrossel')
-    if (!item) return
-    const passo = item.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)
-    setAtual(Math.round(t.scrollLeft / passo))
-    setVisiveis(Math.max(1, Math.round(t.clientWidth / passo)))
+  const atualizar = useCallback((e) => {
+    const vistos = e.slidesInView()
+    if (vistos.length) setFaixa({ de: Math.min(...vistos) + 1, ate: Math.max(...vistos) + 1 })
+    setPode({ voltar: e.canScrollPrev(), avancar: e.canScrollNext() })
   }, [])
 
   useEffect(() => {
-    medir()
-    window.addEventListener('resize', medir)
-    return () => window.removeEventListener('resize', medir)
-  }, [medir])
+    if (!api) return
+    atualizar(api)
+    api.on('select', atualizar).on('reInit', atualizar).on('slidesInView', atualizar)
+    return () => { api.off('select', atualizar).off('reInit', atualizar).off('slidesInView', atualizar) }
+  }, [api, atualizar])
 
-  const ir = (dir) => {
-    const t = trilho.current
-    const item = t.querySelector('.item-carrossel')
-    const passo = item.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)
-    t.scrollBy({ left: dir * passo * visiveis, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }
-
-  // No PC, o navegador não arrasta a rolagem com o mouse: faz isso à mão e depois encaixa no cartão mais próximo.
-  const arrastou = useRef(false)
-  const comecarArraste = (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return
-    e.preventDefault() // impede o navegador de "arrastar o link" e travar o carrossel
-    const t = trilho.current
-    const inicioX = e.clientX
-    const inicioLeft = t.scrollLeft
-    arrastou.current = false
-    const mover = (ev) => {
-      const dx = ev.clientX - inicioX
-      if (!arrastou.current && Math.abs(dx) < 6) return
-      if (!arrastou.current) { arrastou.current = true; t.classList.add('arrastando') }
-      t.scrollLeft = inicioLeft - dx
-    }
-    const soltar = () => {
-      window.removeEventListener('pointermove', mover)
-      window.removeEventListener('pointerup', soltar)
-      if (!arrastou.current) return
-      const item = t.querySelector('.item-carrossel')
-      const passo = item.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)
-      // arrastou pouco já conta: vai para o próximo cartão no sentido do arraste
-      const andou = t.scrollLeft - inicioLeft
-      const pos = t.scrollLeft / passo
-      const alvo = (Math.abs(andou) < 40 ? Math.round(inicioLeft / passo) : andou > 0 ? Math.ceil(pos) : Math.floor(pos)) * passo
-      t.classList.remove('arrastando')
-      t.scrollTo({ left: alvo, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-      setTimeout(() => { arrastou.current = false }, 0)
-    }
-    window.addEventListener('pointermove', mover)
-    window.addEventListener('pointerup', soltar)
-  }
-  // Depois de arrastar, o clique que vem junto não abre a demo nem o WhatsApp
-  const bloquearCliqueDoArraste = (e) => {
-    if (arrastou.current) { e.preventDefault(); e.stopPropagation() }
-  }
-
-  const ultimo = Math.max(0, total - visiveis)
-  const ate = Math.min(total, atual + visiveis)
   const seta = 'grid h-11 w-11 place-items-center rounded-full border border-borda bg-noite/80 transition hover:border-roxo disabled:opacity-30 disabled:hover:border-borda'
+  const teclado = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); api?.scrollNext() }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); api?.scrollPrev() }
+  }
 
   return (
     <div role="region" aria-roledescription="carrossel" aria-label={rotulo}>
-      <div
-        ref={trilho}
-        onScroll={medir}
-        onPointerDown={comecarArraste}
-        onClickCapture={bloquearCliqueDoArraste}
-        onDragStart={(e) => e.preventDefault()}
-        tabIndex={0}
-        className="trilho-carrossel -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-2"
-      >
-        {children}
+      <div ref={viewport} tabIndex={0} onKeyDown={teclado} className="trilho-carrossel -mx-5 overflow-hidden px-5 pb-2">
+        <div className="flex gap-5 touch-pan-y">{children}</div>
       </div>
       <div className="mt-5 flex items-center justify-between gap-4">
         <p className="text-sm text-suave" aria-live="polite">
-          {visiveis > 1 ? `${atual + 1} a ${ate}` : atual + 1} de {total}
+          {faixa.ate > faixa.de ? `${faixa.de} a ${faixa.ate}` : faixa.de} de {total}
           <span className="sm:hidden"> · arraste para o lado</span>
         </p>
         <div className="flex gap-2">
-          <button type="button" onClick={() => ir(-1)} disabled={atual <= 0} aria-label="Ver anteriores" className={seta}>
+          <button type="button" onClick={() => api?.scrollPrev()} disabled={!pode.voltar} aria-label="Ver anteriores" className={seta}>
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <button type="button" onClick={() => ir(1)} disabled={atual >= ultimo} aria-label="Ver próximos" className={seta}>
+          <button type="button" onClick={() => api?.scrollNext()} disabled={!pode.avancar} aria-label="Ver próximos" className={seta}>
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
       </div>
     </div>
   )
+}
+
+function matchMediaSeguro(q) {
+  return typeof window !== 'undefined' && window.matchMedia(q).matches
 }
 
 export function ProjetosProntos() {
