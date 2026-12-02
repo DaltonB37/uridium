@@ -118,6 +118,7 @@ button { font: inherit; color: inherit; }
 .hero__fatos li { font-size: 13px; line-height: 1.3; color: var(--suave); }
 .hero__fatos strong { display: block; font: 900 26px/1 var(--f-display); color: var(--tinta); text-transform: uppercase; }
 .hero__arte { display: flex; justify-content: center; }
+.hero__foto { width: min(100%, 460px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 40px -18px rgba(28,23,20,.45); display: block; }
 .emblema { width: min(62vw, 240px); height: auto; filter: drop-shadow(0 24px 30px rgba(28,23,20,.3)); }
 .emblema__giro { transform-origin: 160px 160px; animation: girar 40s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
@@ -292,7 +293,9 @@ button { font: inherit; color: inherit; }
 .corte { display: flex; flex-direction: column; width: 100%; padding: 0; border: 2px solid var(--tinta); border-radius: 18px; overflow: hidden; background: #FBF6EE; cursor: pointer; text-align: left; position: relative; transition: transform .2s, box-shadow .2s; }
 .corte:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--tinta); }
 .corte__arte { display: block; aspect-ratio: 200 / 220; }
-.corte__arte svg { display: block; width: 100%; height: 100%; }
+.corte__arte img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.corte:hover .corte__arte img { transform: scale(1.03); }
+.corte__arte { overflow: hidden; }
 .corte__txt { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
 .corte__txt strong { font: 800 20px/1.05 var(--f-display); text-transform: uppercase; }
 .corte__txt small { font-size: 13px; color: var(--suave); line-height: 1.35; }

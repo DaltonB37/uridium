@@ -242,12 +242,12 @@ function statusAgora(agora) {
 
 // ---------- Galeria (ilustrações SVG geradas) ----------
 const ESTILOS = [
-  { nome: 'Degradê navalhado', desc: 'Laterais no zero com transição suave', fundo: '#9A2A1F', pele: '#B9784E', cabelo: 'fade' },
-  { nome: 'Topete clássico', desc: 'Volume em cima, laterais baixas', fundo: '#23443A', pele: '#E6B48C', cabelo: 'topete' },
-  { nome: 'Barba lenhador', desc: 'Barba cheia desenhada na navalha', fundo: '#C9973F', pele: '#8D5534', cabelo: 'curto', barba: 'cheia' },
-  { nome: 'Crop francês', desc: 'Franja reta e textura no topo', fundo: '#1C1714', pele: '#F0C8A0', cabelo: 'crop' },
-  { nome: 'Social com risca', desc: 'Risca lateral marcada, elegante', fundo: '#24456E', pele: '#C98D62', cabelo: 'social', barba: 'cavanhaque' },
-  { nome: 'Buzz cut + desenho', desc: 'Máquina baixa com risco lateral', fundo: '#6E2A4A', pele: '#6B3F26', cabelo: 'buzz' },
+  { nome: 'Degradê navalhado', desc: 'Laterais no zero com transição suave', foto: 'degrade-navalhado' },
+  { nome: 'Degradê com desenho', desc: 'Degradê, barba alinhada e desenho na lateral', foto: 'degrade-desenho', barba: true },
+  { nome: 'Risco na navalha', desc: 'Máquina baixa com desenho marcado', foto: 'risco-desenho' },
+  { nome: 'Degradê baixo', desc: 'Transição baixa e topo aparado', foto: 'degrade-baixo' },
+  { nome: 'Barba lenhador', desc: 'Barba cheia desenhada na navalha', foto: 'barba-cheia', barba: true },
+  { nome: 'Barba na toalha quente', desc: 'Navalha, toalha quente e hidratação', foto: 'barba-navalha', barba: true },
 ];
 
 function svgEstilo(e, i) {
@@ -594,7 +594,7 @@ function iniciar() {
   $('#galeria-lista').innerHTML = ESTILOS.map((e, i) => `
     <li>
       <button type="button" class="corte" data-estilo="${i}">
-        <span class="corte__arte">${svgEstilo(e, i)}</span>
+        <span class="corte__arte"><img src="fotos/${e.foto}.jpg" alt="${e.nome}" loading="lazy" width="600" height="660"></span>
         <span class="corte__txt"><strong>${e.nome}</strong><small>${e.desc}</small></span>
         <span class="corte__mais" aria-hidden="true">Quero esse</span>
       </button>

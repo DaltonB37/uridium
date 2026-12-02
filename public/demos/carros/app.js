@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', ajustaTopo);
 
   // Hero
-  $('#hero-carro').innerHTML = svgCarro('suv', '#B4BAC0'); // prata claro para destacar no fundo escuro
+  // topo: foto real (sem desenho)
   $('#fato-qtd').textContent = CARROS.length;
 
   // Links fixos

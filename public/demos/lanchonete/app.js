@@ -259,14 +259,14 @@ const ITENS = [
   },
   {
     id: 'refri-lata', cat: 'bebidas', nome: 'Refrigerante lata 350 ml', preco: 690,
-    img: 'img/refri.svg',
+    img: 'img/refri.jpg',
     desc: 'Bem gelado, direto do freezer.',
     grupos: [{ id: 'sabor', titulo: 'Sabor', curto: 'Sabor', tipo: 'single', obrigatorio: true,
       opcoes: [op('cola', 'Cola'), op('cola-zero', 'Cola Zero'), op('guarana', 'Guaraná'), op('guarana-zero', 'Guaraná Zero'), op('laranja', 'Laranja'), op('limao', 'Limão')] }],
   },
   {
     id: 'agua', cat: 'bebidas', nome: 'Água mineral 500 ml', preco: 450,
-    img: 'img/agua.svg',
+    img: 'img/agua.jpg',
     desc: 'Natural da serra capixaba.',
     grupos: [{ id: 'gas', titulo: 'Com ou sem gás?', curto: 'Tipo', tipo: 'single', obrigatorio: true, padrao: 'sem',
       opcoes: [op('sem', 'Sem gás'), op('com', 'Com gás', 50)] }],
@@ -1004,7 +1004,7 @@ if (typeof document !== 'undefined' && !window.SO_DADOS) (function () {
       </div>
       <div class="folha-corpo" id="fs-corpo">
         <div id="fs-vazia" class="vazia" hidden>
-          <img src="img/prato.svg" alt="" width="120" height="120">
+          <img src="img/prato.jpg" alt="" width="120" height="120" style="border-radius:50%;object-fit:cover">
           <p><strong>Sua sacola está vazia.</strong><br>Que tal começar pelo Smash Clássico?</p>
           <button type="button" class="btn btn-primario" data-fechar>Ver cardápio</button>
         </div>
@@ -1427,7 +1427,7 @@ if (typeof document !== 'undefined' && !window.SO_DADOS) (function () {
     // fallback de imagem
     document.addEventListener('error', (e) => {
       const img = e.target;
-      if (img && img.tagName === 'IMG' && !img.dataset.fallback) { img.dataset.fallback = '1'; img.src = 'img/prato.svg'; }
+      if (img && img.tagName === 'IMG' && !img.dataset.fallback) { img.dataset.fallback = '1'; img.src = 'img/prato.jpg'; }
     }, true);
 
     // atualiza status a cada minuto e quando volta para a aba

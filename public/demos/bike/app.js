@@ -435,7 +435,7 @@ function desenharPatinete(m, C, Cesc) {
 
   /* ---------- Hero ---------- */
   const heroModelo = MODELOS_POR_ID['urbana-350'];
-  $('#hero-bike').innerHTML = desenharBike(heroModelo, 0);
+  $('#hero-bike').innerHTML = fotoBike(heroModelo, { titulo: true }).replace('loading="lazy"', 'loading="eager"');
   $('#hero-nome').textContent = `${heroModelo.nome} · ${formatarPreco(heroModelo.preco)}`;
 
   /* ---------- Filtros ---------- */
