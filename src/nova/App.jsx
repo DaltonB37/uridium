@@ -323,7 +323,7 @@ function Rodape() {
       </div>
       <div className="wrap mt-10 flex flex-col justify-between gap-2 border-t border-linha pt-6 sm:flex-row">
         <p>© {new Date().getFullYear()} Uridium · {AGENCIA.email}</p>
-        <a href="./privacidade.html" className="hover:text-texto">Privacidade</a>
+        <p><a href="./privacidade.html" className="hover:text-texto">Privacidade</a> · <a href="./lgpd.html" className="hover:text-texto">LGPD</a></p>
       </div>
     </footer>
   )
