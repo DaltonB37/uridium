@@ -2,10 +2,10 @@ import { useState, useEffect, useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import {
   Check, ExternalLink, Circle, Scissors, Truck, Sandwich, Sparkles, Shirt, PenTool, QrCode,
-  Clapperboard, Film, ChevronLeft, ChevronRight, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike,
+  Clapperboard, Film, ChevronLeft, ChevronRight, ChevronDown, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike, House, Scale, Smile,
 } from 'lucide-react'
 
-const Icones = { Scissors, Truck, Sandwich, Sparkles, Shirt, PenTool, QrCode, Clapperboard, Film, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike }
+const Icones = { Scissors, Truck, Sandwich, Sparkles, Shirt, PenTool, QrCode, Clapperboard, Film, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike, House, Scale, Smile }
 import { Secao, BotaoZap, preco } from './ui'
 import { PROJETOS, SERVICOS, MANUTENCAO } from '../config'
 
@@ -151,7 +151,7 @@ export function ProjetosProntos() {
         <article className="item-carrossel flex flex-col justify-center rounded-3xl border border-dashed border-borda p-8">
           <h3 className="text-xl font-semibold">Seu nicho não está aqui?</h3>
           <p className="mt-3 text-suave">
-            Oficina, pet shop, academia, imobiliária, escola... Partimos do projeto mais parecido e adaptamos para o seu negócio.
+            Oficina, pet shop, academia, contabilidade, escola... Partimos do projeto mais parecido e adaptamos para o seu negócio.
           </p>
           <BotaoZap mensagem="Olá! Tenho um negócio que não está nos projetos prontos e quero saber se vocês fazem." className="mt-6 self-start">
             Falar sobre o meu negócio
@@ -176,15 +176,15 @@ export function Estudio() {
       id="servicos"
       className="fundo-faixa"
       titulo="Estúdio: marca, vídeo e redes"
-      subtitulo="Serviços avulsos para quem já tem site ou quer começar por outro lado. Preço fechado e entrega rápida."
+      subtitulo="Serviços avulsos com preço fechado. Toque num serviço para ver o que vem incluso."
     >
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar serviços">
+      <div className="mb-6 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Filtrar serviços">
         {CATEGORIAS.map((c) => (
           <button
             key={c}
             onClick={() => setFiltro(c)}
             aria-pressed={filtro === c}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+            className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${
               filtro === c ? 'bg-texto text-espaco' : 'border border-borda text-suave hover:text-texto'
             }`}
           >
@@ -192,30 +192,32 @@ export function Estudio() {
           </button>
         ))}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-8 overflow-hidden rounded-2xl border border-borda bg-espaco/60 px-4 md:grid-cols-2 md:px-6">
         {lista.map((s) => (
-          <article key={s.nome} className="flex flex-col rounded-2xl border border-borda bg-espaco/60 p-6">
-            <div className="flex items-start justify-between gap-4">
-              <Icone nome={s.icone} className="h-7 w-7 text-roxo-claro" strokeWidth={1.75} />
-              <span className="rounded-full border border-borda px-2.5 py-0.5 text-xs text-suave">{s.cat}</span>
-            </div>
-            <h3 className="mt-4 text-lg font-semibold">{s.nome}</h3>
-            <p className="mt-2 flex-1 text-sm text-suave">{s.desc}</p>
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <p>
-                <span className="font-display text-2xl font-bold">R$ {preco(s.preco)}</span>
-                {s.unidade && <span className="ml-1.5 text-sm text-suave">{s.unidade}</span>}
-              </p>
-              <BotaoZap
-                mensagem={`Olá! Quero contratar: ${s.nome} (R$ ${preco(s.preco)}${s.unidade ? ' ' + s.unidade : ''}).`}
-                className="!px-4 !py-2 text-sm"
-              >
-                Pedir
-              </BotaoZap>
-            </div>
-          </article>
+          <li key={s.nome} className="border-b border-borda/70 last:border-b-0 md:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
+            <details className="group">
+              <summary className="flex min-h-14 items-center gap-3 py-3">
+                <Icone nome={s.icone} className="h-5 w-5 shrink-0 text-roxo-claro" strokeWidth={1.75} />
+                <span className="flex-1 font-medium leading-snug">{s.nome}</span>
+                <span className="whitespace-nowrap text-right">
+                  <span className="font-display font-bold">R$ {preco(s.preco)}</span>
+                  {s.unidade && <span className="block text-xs text-suave">{s.unidade}</span>}
+                </span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-suave transition group-open:rotate-180" />
+              </summary>
+              <div className="flex flex-col gap-3 pb-4 pl-8 sm:flex-row sm:items-end sm:justify-between">
+                <p className="text-sm text-suave">{s.desc}</p>
+                <BotaoZap
+                  mensagem={`Olá! Quero contratar: ${s.nome} (R$ ${preco(s.preco)}${s.unidade ? ' ' + s.unidade : ''}).`}
+                  className="!px-4 !py-2 shrink-0 self-start text-sm"
+                >
+                  Pedir
+                </BotaoZap>
+              </div>
+            </details>
+          </li>
         ))}
-      </div>
+      </ul>
     </Secao>
   )
 }

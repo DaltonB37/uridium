@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Moreira Lins Advocacia · Vitória e Vila Velha – ES</title>
+  <meta name="description" content="Família, trabalho, consumidor, INSS, imóveis e empresas. Conte o seu caso em poucos passos, veja quais documentos separar e agende a consulta pelo WhatsApp.">
+  <meta name="theme-color" content="#172026">
+  <meta property="og:title" content="Moreira Lins Advocacia · Vitória e Vila Velha – ES">
+  <meta property="og:description" content="Conte o seu caso em poucos passos e veja quais documentos separar antes da consulta.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23172026'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23C9A66B'%3EML%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#caso">Pular para contar o seu caso</a>
+
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="#inicio" aria-label="Moreira Lins Advocacia, voltar ao início">
+        <span class="marca-sigla" aria-hidden="true">ML</span>
+        <span>Moreira Lins<small>Advocacia</small></span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#areas">Áreas</a>
+        <a href="#caso">Contar meu caso</a>
+        <a href="#prazo">Ainda dá tempo?</a>
+        <a href="#equipe">Equipe</a>
+      </nav>
+      <a class="btn btn-ouro btn-sm" href="#agendar">Agendar<span class="so-largo"> consulta</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-t">
+      <div class="hero-in">
+        <div class="hero-texto">
+          <p class="hero-local">Vitória e Vila Velha · Espírito Santo</p>
+          <h1 id="hero-t">O seu problema explicado em linguagem simples, antes de qualquer contrato.</h1>
+          <p class="hero-sub">Família, trabalho, consumidor, INSS, imóveis e empresas. Conte o que aconteceu em quatro passos e chegue à consulta sabendo quais documentos levar.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-ouro" href="#caso">Contar meu caso</a>
+            <a class="btn btn-linha" href="#prazo">Ver se ainda dá tempo</a>
+          </div>
+        </div>
+        <figure class="hero-foto">
+          <img src="fotos/justica.jpg" alt="Estátua da Justiça segurando a balança" width="1600" height="1067">
+        </figure>
+      </div>
+    </section>
+
+    <section class="areas" id="areas" aria-labelledby="areas-t">
+      <div class="sec-in">
+        <h2 id="areas-t">Em que podemos ajudar</h2>
+        <p class="sec-sub">Escolha a área para ver as situações mais comuns, os documentos que costumam ser pedidos e o prazo que mais importa.</p>
+        <div class="areas-grade">
+          <div class="areas-lista" role="tablist" aria-label="Áreas de atuação" id="areas-lista"></div>
+          <div class="area-painel" id="area-painel" role="tabpanel" tabindex="0"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="caso" id="caso" aria-labelledby="caso-t">
+      <div class="sec-in caso-in">
+        <div class="caso-intro">
+          <h2 id="caso-t">Conte o seu caso</h2>
+          <p class="sec-sub">Quatro perguntas rápidas. No final você recebe a lista do que separar e uma mensagem pronta para mandar pelo WhatsApp. Nada é enviado sem você tocar no botão.</p>
+          <img src="fotos/escrevendo.jpg" alt="Pessoa escrevendo em uma folha de papel" loading="lazy" width="1600" height="1067">
+        </div>
+        <form class="triagem" id="triagem" aria-live="polite">
+          <ol class="passos" id="passos" aria-label="Etapas"></ol>
+          <div class="etapa" id="etapa"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="prazo" id="prazo" aria-labelledby="prazo-t">
+      <div class="sec-in prazo-in">
+        <div>
+          <h2 id="prazo-t">Ainda dá tempo?</h2>
+          <p class="sec-sub">Muita gente perde o direito por não saber o prazo. Faça a conta para três casos comuns. É uma estimativa: cada caso tem detalhes que só a consulta mostra.</p>
+        </div>
+        <form class="calc" id="calc">
+          <label class="campo"><span>Qual é o caso?</span>
+            <select id="calc-tipo">
+              <option value="trab">Saí do emprego e não recebi tudo</option>
+              <option value="cons">Comprei um produto que deu defeito</option>
+              <option value="inss">Quero revisar o meu benefício do INSS</option>
+            </select>
+          </label>
+          <label class="campo"><span id="calc-rot">Data em que saiu do emprego</span>
+            <input type="date" id="calc-data">
+          </label>
+          <div class="calc-res" id="calc-res"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="como" aria-labelledby="como-t">
+      <div class="sec-in">
+        <h2 id="como-t">Como funciona o atendimento</h2>
+        <ol class="como-lista">
+          <li><b>Conversa inicial</b><span>Você conta o que aconteceu. Explicamos em palavras simples quais caminhos existem.</span></li>
+          <li><b>Análise dos documentos</b><span>Lemos o que você trouxe e dizemos o que falta, se faltar.</span></li>
+          <li><b>Proposta por escrito</b><span>Honorários e o que está incluído ficam no contrato, antes de começar.</span></li>
+          <li><b>Acompanhamento</b><span>Você recebe notícias do processo pelo WhatsApp, sem precisar ligar para perguntar.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="equipe" id="equipe" aria-labelledby="equipe-t">
+      <div class="sec-in">
+        <h2 id="equipe-t">Equipe</h2>
+        <p class="sec-sub">Nomes fictícios nesta demonstração. No site do escritório entram as fotos, a OAB de cada um e as áreas.</p>
+        <div class="equipe-grade">
+          <article class="pessoa"><span class="pessoa-sigla" aria-hidden="true">HM</span><h3>Helena Moreira</h3><p>OAB/ES 00.000 · Família e sucessões</p></article>
+          <article class="pessoa"><span class="pessoa-sigla" aria-hidden="true">RL</span><h3>Rafael Lins</h3><p>OAB/ES 00.000 · Trabalhista e previdenciário</p></article>
+          <article class="pessoa"><span class="pessoa-sigla" aria-hidden="true">CS</span><h3>Camila Souza</h3><p>OAB/ES 00.000 · Consumidor, imobiliário e empresarial</p></article>
+        </div>
+        <img class="equipe-foto" src="fotos/biblioteca.jpg" alt="Biblioteca com estantes de livros antigos e bustos" loading="lazy" width="1600" height="1067">
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-t">
+      <div class="sec-in faq-in">
+        <h2 id="faq-t">Perguntas frequentes</h2>
+        <div class="faq-lista">
+          <details><summary>A primeira conversa já é a consulta?</summary><p>Sim. Na consulta você conta o caso e sai sabendo quais são os caminhos possíveis. Se quiser seguir, enviamos a proposta por escrito.</p></details>
+          <details><summary>Atendem por vídeo?</summary><p>Sim. A consulta pode ser presencial em Vitória ou Vila Velha, ou por vídeo, para quem mora longe ou tem pouco tempo.</p></details>
+          <details><summary>Preciso levar todos os documentos?</summary><p>Leve o que tiver. A lista que aparece em “Conte o seu caso” mostra o que costuma ser pedido; o que faltar a gente orienta como conseguir.</p></details>
+          <details><summary>Vocês garantem que eu ganho a causa?</summary><p>Nenhum advogado pode garantir resultado. O que garantimos é explicar com clareza as chances e os riscos antes de começar.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="agendar" id="agendar" aria-labelledby="ag-t">
+      <div class="sec-in agendar-in">
+        <div>
+          <h2 id="ag-t">Agende a consulta</h2>
+          <p class="sec-sub">Escolha como prefere ser atendido. A mensagem vai pronta para o WhatsApp do escritório e a secretária confirma o horário.</p>
+        </div>
+        <form class="ag-form" id="ag-form">
+          <fieldset><legend>Como prefere?</legend>
+            <div class="opcoes" id="ag-modo"></div>
+          </fieldset>
+          <fieldset><legend>Dia</legend><div class="dias" id="ag-dias"></div></fieldset>
+          <fieldset><legend>Período</legend><div class="opcoes" id="ag-per"></div></fieldset>
+          <label class="campo"><span>Assunto (opcional)</span><input type="text" id="ag-assunto" placeholder="Ex.: pensão alimentícia" maxlength="80"></label>
+          <a class="btn btn-zap btn-largo" id="ag-zap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zap"/></svg>Pedir horário pelo WhatsApp</a>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="sec-in">
+      <p><b>Moreira Lins Advocacia</b> · Enseada do Suá, Vitória e Praia da Costa, Vila Velha – ES. Endereço, registro da sociedade na OAB/ES e telefones aparecem aqui no site do escritório.</p>
+      <p class="rodape-nota">Conteúdo apenas informativo, sem promessa de resultado, conforme o Código de Ética e o Provimento 205/2021 do Conselho Federal da OAB. As informações sobre prazos são gerais e não substituem a consulta.</p>
+      <p class="rodape-nota">Fotos: Unsplash (licença Unsplash, uso livre).</p>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol>
+  </svg>
+
+  <script src="app.js"></script>
+  <script src="../_selo.js" data-demo="Advocacia"></script>
+</body>
+</html>

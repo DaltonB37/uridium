@@ -189,6 +189,36 @@ export const PROJETOS = [
     prazo: '4 dias úteis',
     itens: ['Portfólio com filtro por estilo', 'Orçamento guiado com valor estimado', 'Sessão e flash day agendados no WhatsApp'],
   },
+  {
+    pasta: 'imobiliaria',
+    nicho: 'Imobiliárias e corretores',
+    nome: 'Imóveis no mapa',
+    icone: 'House',
+    cor: ['#2DD4BF', '#0F766E'],
+    preco: 1197,
+    prazo: '5 dias úteis',
+    itens: ['Busca escrita do jeito do cliente: "2 quartos perto da praia"', 'Tempo de carro, bike e a pé até o trabalho', 'Tour pela planta, sol do dia e custo total por mês'],
+  },
+  {
+    pasta: 'advocacia',
+    nicho: 'Escritórios de advocacia',
+    nome: 'Site com triagem do caso',
+    icone: 'Scale',
+    cor: ['#C9A66B', '#1E4A3E'],
+    preco: 897,
+    prazo: '4 dias úteis',
+    itens: ['Cliente conta o caso em 4 passos e sabe quais documentos levar', 'Calculadora "ainda dá tempo?" com os prazos da lei', 'Dentro das regras de publicidade da OAB'],
+  },
+  {
+    pasta: 'dentista',
+    nicho: 'Dentistas e clínicas odontológicas',
+    nome: 'Site com "onde dói?" e agenda',
+    icone: 'Smile',
+    cor: ['#60A5FA', '#2F6FED'],
+    preco: 997,
+    prazo: '5 dias úteis',
+    itens: ['Paciente toca no dente que dói e diz o que sente', 'Horários livres da semana e lembrete na agenda do celular', 'Sem preços no site, como pede o Conselho de Odontologia'],
+  },
 ]
 
 // ------------------------------------------------------------

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cais Imóveis · Apartamentos e casas em Vila Velha e Vitória – ES</title>
-  <meta name="description" content="Encontre apartamentos e casas em Vila Velha e Vitória no mapa, veja como é morar no bairro, simule o financiamento e agende a visita pelo WhatsApp.">
+  <meta name="description" content="Diga o que procura com as suas palavras, veja no mapa quanto tempo leva até o seu trabalho, faça o tour pela planta e simule a parcela. Visita agendada pelo WhatsApp.">
   <meta name="theme-color" content="#0B1B2B">
   <meta property="og:title" content="Cais Imóveis · Vila Velha e Vitória – ES">
-  <meta property="og:description" content="Veja no mapa onde e como você vai morar. Simule o financiamento e agende a visita pelo WhatsApp.">
+  <meta property="og:description" content="Diga o que procura com as suas palavras e veja quanto tempo leva de cada imóvel até a sua rotina.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@
       </a>
       <nav class="nav" aria-label="Seções">
         <a href="#explorar">Imóveis no mapa</a>
+        <a href="#bairros">Bairros</a>
         <a href="#favoritos" id="nav-fav">Favoritos <b id="fav-cont">0</b></a>
         <a href="#anunciar">Anunciar</a>
       </nav>
@@ -38,9 +39,28 @@
     <section class="hero" id="inicio" aria-labelledby="hero-t">
       <img class="hero-foto" src="fotos/orla-praia-da-costa.jpg" alt="Vista da Praia da Costa, em Vila Velha, a partir do Convento da Penha" width="1800" height="1200">
       <div class="hero-in">
-        <h1 id="hero-t">Veja onde e como você vai morar antes de visitar.</h1>
-        <p class="hero-sub">Apartamentos e casas em Vila Velha e Vitória no mapa, com a distância até a praia, o mercado e a escola, a planta interativa e a parcela simulada na hora.</p>
-        <form class="busca" id="busca" aria-label="Buscar imóveis">
+        <h1 id="hero-t">Diga como quer morar. A gente acha no mapa.</h1>
+        <p class="hero-sub">Escreva do seu jeito. Depois veja quanto tempo leva de cada imóvel até o seu trabalho, passeie pela planta e simule a parcela.</p>
+        <form class="conversa" id="conversa" role="search" aria-label="Buscar imóveis escrevendo">
+          <label class="sr" for="c-texto">O que você procura?</label>
+          <div class="conversa-caixa">
+            <svg class="conversa-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="c-texto" name="texto" type="text" autocomplete="off" placeholder="2 quartos perto da praia até 700 mil, aceita pet">
+            <button class="btn btn-primario" type="submit">Buscar</button>
+          </div>
+          <div class="exemplos" aria-label="Exemplos de busca">
+            <span>Experimente:</span>
+            <button type="button" data-exemplo="3 quartos com suíte perto da praia até 1,3 milhão">3 quartos com suíte perto da praia</button>
+            <button type="button" data-exemplo="alugar perto da UFES até 3 mil aceita pet">alugar perto da UFES, aceita pet</button>
+            <button type="button" data-exemplo="casa com quintal em Vila Velha">casa em Vila Velha</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="explorar" id="explorar" aria-labelledby="exp-t">
+      <div class="painel">
+        <form class="busca" id="busca" aria-label="Filtros">
           <div class="busca-tipo" role="radiogroup" aria-label="Negócio">
             <label><input type="radio" name="negocio" value="venda" checked><span>Comprar</span></label>
             <label><input type="radio" name="negocio" value="aluguel"><span>Alugar</span></label>
@@ -54,18 +74,32 @@
           <label class="campo campo-preco"><span>Até <b id="f-preco-txt"></b></span>
             <input type="range" name="preco" id="f-preco" min="0" max="100" value="100">
           </label>
-          <button class="btn btn-primario" type="submit">Ver no mapa</button>
         </form>
+        <div class="rotina" id="rotina">
+          <label class="campo"><span>Sua rotina: onde você vai todo dia?</span>
+            <select id="f-destino">
+              <option value="">Não considerar</option>
+              <option value="ufes">UFES (Goiabeiras, Vitória)</option>
+              <option value="enseada">Enseada do Suá (Shopping Vitória)</option>
+              <option value="centro-vix">Centro de Vitória</option>
+              <option value="aeroporto">Aeroporto de Vitória</option>
+              <option value="centro-vv">Centro de Vila Velha (Prainha)</option>
+              <option value="mapa">Marcar um ponto no mapa…</option>
+            </select>
+          </label>
+          <p class="rotina-aviso" id="rotina-aviso" hidden>Toque no mapa no lugar do seu trabalho ou da escola.</p>
+        </div>
       </div>
-    </section>
 
-    <section class="explorar" id="explorar" aria-labelledby="exp-t">
+      <div class="entendi" id="entendi" aria-live="polite" hidden></div>
+
       <div class="exp-topo">
         <h2 id="exp-t"><span id="exp-cont">0</span> imóveis <span id="exp-negocio">à venda</span></h2>
         <div class="exp-ctrl">
           <label class="ordenar">Ordenar
             <select id="ordem">
               <option value="praia">Mais perto da praia</option>
+              <option value="rotina" disabled>Menor tempo até a rotina</option>
               <option value="menor">Menor preço</option>
               <option value="maior">Maior preço</option>
               <option value="m2">Maior área</option>
@@ -78,11 +112,33 @@
         </div>
       </div>
       <div class="exp-grade" id="exp-grade" data-vista="lista">
-        <ul class="lista" id="lista" aria-live="polite"></ul>
-        <div class="mapa-caixa"><div id="mapa" class="mapa" role="region" aria-label="Mapa dos imóveis"></div>
-          <p class="mapa-dica">Toque no preço para abrir o imóvel</p></div>
+        <div class="lista-caixa">
+          <ul class="lista" id="lista" aria-live="polite"></ul>
+          <div class="vazio" id="vazio" hidden>
+            <p><b>Nenhum imóvel tem tudo isso ao mesmo tempo.</b> Estes são os que chegam mais perto:</p>
+            <ul class="lista" id="perto"></ul>
+            <button type="button" class="link" id="limpar">Limpar a busca</button>
+          </div>
+        </div>
+        <div class="mapa-caixa">
+          <div id="mapa" class="mapa" role="region" aria-label="Mapa dos imóveis"></div>
+          <div class="camadas" role="group" aria-label="Mostrar no mapa">
+            <button type="button" data-camada="praia" aria-pressed="false">Praia</button>
+            <button type="button" data-camada="escola" aria-pressed="false">Escolas</button>
+            <button type="button" data-camada="mercado" aria-pressed="false">Mercados</button>
+          </div>
+          <button type="button" class="area-btn" id="area-btn" hidden>Buscar nesta área</button>
+          <p class="mapa-aviso" id="mapa-aviso" hidden>Toque no mapa no lugar do seu trabalho ou da escola</p>
+        </div>
       </div>
-      <p class="vazio" id="vazio" hidden>Nenhum imóvel com esses filtros. <button type="button" class="link" id="limpar">Limpar filtros</button></p>
+    </section>
+
+    <section class="bairros" id="bairros" aria-labelledby="bai-t">
+      <div class="sec-in">
+        <h2 id="bai-t">Os bairros, medidos</h2>
+        <p class="sec-sub">Nada de nota inventada: calculamos a partir dos imóveis e do mapa. Distâncias em linha reta e tempo aproximado a pé.</p>
+        <div class="bairros-grade" id="bairros-grade"></div>
+      </div>
     </section>
 
     <section class="favs" id="favoritos" aria-labelledby="fav-t">
@@ -90,14 +146,6 @@
         <h2 id="fav-t">Seus favoritos</h2>
         <p class="sec-sub">Marque o coração nos imóveis e compare lado a lado o que importa.</p>
         <div id="comparar" class="comparar"></div>
-      </div>
-    </section>
-
-    <section class="bairros" aria-labelledby="bai-t">
-      <div class="sec-in">
-        <h2 id="bai-t">A praia é o quintal</h2>
-        <p class="sec-sub">Praia da Costa, Itapuã, Itaparica e os bairros de Vitória: a gente mostra a distância real de cada imóvel até a areia.</p>
-        <img class="bairros-foto" src="fotos/praia-da-costa.jpg" alt="Praia da Costa com prédios na orla, em Vila Velha" loading="lazy" width="1200" height="800">
       </div>
     </section>
 
@@ -115,7 +163,7 @@
   <footer class="rodape">
     <div class="sec-in">
       <p><b>Cais Imóveis</b> · Praia da Costa, Vila Velha – ES · CRECI e endereço completo aparecem aqui no site do cliente.</p>
-      <p class="creditos">Fotos: orla e Praia da Costa por HVL (Wikimedia Commons, CC BY 4.0); interiores e fachadas do Unsplash (domínio público, CC0). Mapa © colaboradores do OpenStreetMap. Distâncias em linha reta, aproximadas.</p>
+      <p class="creditos">Fotos: orla e Praia da Costa por HVL (Wikimedia Commons, CC BY 4.0); interiores e fachadas do Unsplash (domínio público, CC0). Mapa © colaboradores do OpenStreetMap. Distâncias em linha reta e tempos estimados, sem trânsito.</p>
     </div>
   </footer>
 
@@ -129,11 +177,25 @@
     </article>
   </div>
 
+  <!-- Tour pelos cômodos -->
+  <div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Tour pelos cômodos" hidden>
+    <button type="button" class="tour-x" data-tour-fechar aria-label="Fechar o tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="tour-trilho" id="tour-trilho"></div>
+    <div class="tour-barra">
+      <button type="button" class="tour-seta" data-tour="-1" aria-label="Cômodo anterior">‹</button>
+      <div class="tour-legenda"><b id="tour-nome"></b><span id="tour-area"></span></div>
+      <div class="tour-mini" id="tour-mini" aria-hidden="true"></div>
+      <button type="button" class="tour-seta" data-tour="1" aria-label="Próximo cômodo">›</button>
+    </div>
+  </div>
+
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol>
     <symbol id="i-cama" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
     <symbol id="i-area" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h16v16H4zM4 9h5V4M15 20v-5h5"/></symbol>
     <symbol id="i-carro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 16V11l2-5h10l2 5v5M3 16h18v2H3zM7 16v2M17 16v2M5 11h14"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h6l2 7M10 9 8.5 6H7M12 16l4-7"/></g></symbol>
+    <symbol id="i-pe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6 2.5 2.5V21M8 12l2.5-4 3.5.5 2 3.5 2.5 1M12.5 8.5 11.5 14"/></g></symbol>
     <symbol id="i-onda" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3v7"/></symbol>
     <symbol id="i-cor" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.6 3 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.9 0 6 4.1 4.5 7.3C19.5 16.4 12 21 12 21Z"/></symbol>
   </svg>
