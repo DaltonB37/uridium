@@ -10,15 +10,15 @@
   },
   "dependencies": {
     "embla-carousel-react": "^8.6.0",
-    "lucide-react": "^1.79.0",
+    "lucide-react": "^1.87.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }
