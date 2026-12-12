@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Check } from 'lucide-react'
+import { Menu, X, Check, ChevronRight } from 'lucide-react'
 import { Logo, BotaoZap } from './ui'
 import { CelularVivo, useInclinacao } from './CelularVivo'
 
@@ -8,6 +8,7 @@ const LINKS = [
   { href: '#planos', rotulo: 'Planos' },
   { href: '#pacotes', rotulo: 'Pacotes' },
   { href: '#servicos', rotulo: 'Estúdio' },
+  { href: './trafego/', rotulo: 'Tráfego pago' },
   { href: '#duvidas', rotulo: 'Dúvidas' },
 ]
 
@@ -124,6 +125,14 @@ export function Hero() {
               </li>
             ))}
           </ul>
+          <a
+            href="./trafego/"
+            className="mt-8 flex items-center gap-3 rounded-2xl border border-roxo/50 bg-noite/80 px-4 py-3 text-sm transition hover:border-roxo hover:bg-noite"
+          >
+            <span className="rounded-full bg-roxo px-2.5 py-1 text-xs font-bold text-white">Novo</span>
+            <span className="flex-1"><strong>Já tem site e Instagram?</strong> <span className="text-suave">Gestão de tráfego pago para trazer mais clientes ao seu negócio.</span></span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-roxo-claro" />
+          </a>
         </div>
         <SistemaOrbital />
       </div>

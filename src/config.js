@@ -236,4 +236,11 @@ export const SERVICOS = [
   { cat: 'Configuração', icone: 'MessageCircle', nome: 'WhatsApp Business pronto', preco: 147, unidade: '', desc: 'Perfil, catálogo, mensagem de boas-vindas, ausência e respostas rápidas configurados.' },
   { cat: 'Configuração', icone: 'CreditCard', nome: 'Pagamentos configurados', preco: 247, unidade: '', desc: 'Pix e link de pagamento (cartão e parcelado) no seu site e no WhatsApp, em conta no seu nome. O dinheiro cai direto pra você; ajudamos a escolher a empresa com a menor taxa.' },
   { cat: 'Configuração', icone: 'MapPin', nome: 'Google Meu Negócio', preco: 147, unidade: '', desc: 'Seu negócio no Google Maps com fotos, horários e descrição otimizada para ser encontrado.' },
+  // Gestão de tráfego (12/12/2026). Página própria: site/public/trafego/. Promoção de lançamento em TRAFEGO_PROMO.
+  { cat: 'Tráfego', icone: 'TrendingUp', nome: 'Tráfego Local', preco: 697, promo: 497, unidade: 'por mês', pagina: 'trafego', desc: 'Anúncios no Instagram e no Facebook para quem está perto do seu negócio, com as mensagens chegando no seu WhatsApp. Configuração inclusa, relatório toda semana e sem fidelidade. A verba dos anúncios é paga por você direto à Meta.' },
+  { cat: 'Tráfego', icone: 'Rocket', nome: 'Tráfego Completo', preco: 1197, promo: 897, unidade: 'por mês', pagina: 'trafego', desc: 'Tudo do Tráfego Local mais anúncios no Google, para aparecer para quem pesquisa o seu serviço na hora em que precisa. Configuração inclusa, relatório toda semana e sem fidelidade. A verba é paga por você direto à Meta e ao Google.' },
 ]
+
+// Promoção de lançamento da gestão de tráfego: os primeiros clientes pagam o preço "promo" nos primeiros meses.
+// Quando as vagas acabarem, mude vagas para 0 (a promoção some do site, do catálogo e da página de tráfego).
+export const TRAFEGO_PROMO = { vagas: 3, meses: 3 }
