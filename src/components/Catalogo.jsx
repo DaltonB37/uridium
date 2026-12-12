@@ -7,7 +7,7 @@ import {
 
 const Icones = { Scissors, Truck, Sandwich, Sparkles, Shirt, PenTool, QrCode, Clapperboard, Film, Captions, Languages, Mic, LayoutGrid, MessageCircle, MapPin, CreditCard, Car, Bike, House, Scale, Smile, TrendingUp, Rocket }
 import { Secao, BotaoZap, preco } from './ui'
-import { PROJETOS, SERVICOS, MANUTENCAO, TRAFEGO_PROMO } from '../config'
+import { PROJETOS, SERVICOS, MANUTENCAO } from '../config'
 
 function Icone({ nome, ...props }) {
   const C = Icones[nome] || Circle
@@ -208,9 +208,6 @@ export function Estudio() {
               <div className="flex flex-col gap-3 pb-4 pl-8 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-sm text-suave">{s.desc}</p>
-                  {s.promo && TRAFEGO_PROMO.vagas > 0 && (
-                    <p className="mt-2 text-sm font-medium text-roxo-claro">Lançamento: os {TRAFEGO_PROMO.vagas} primeiros clientes pagam R$ {preco(s.promo)} por mês nos {TRAFEGO_PROMO.meses} primeiros meses.</p>
-                  )}
                   {s.pagina && (
                     <a href={`./${s.pagina}/`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-roxo-claro underline underline-offset-4">
                       Ver como funciona <ExternalLink className="h-3.5 w-3.5" />
