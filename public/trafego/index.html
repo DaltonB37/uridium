@@ -50,25 +50,21 @@
     </ul>
   </div>
 
-  <figure class="radar" aria-label="Ilustração: anúncio mostrado para pessoas num raio ao redor da sua loja, que chamam no WhatsApp">
-    <div class="radar-area">
+  <figure class="radar" aria-label="Ilustração: o anúncio aparece para pessoas num raio ao redor da sua loja, e quem se interessa chama você no WhatsApp">
+    <div class="radar-area" id="radar">
+      <svg class="mapa" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M0 34 C 25 30, 45 40, 100 28 M0 71 C 30 64, 60 78, 100 66 M27 0 C 31 30, 22 60, 30 100 M68 0 C 62 35, 74 62, 66 100 M0 52 L100 49 M46 0 L52 100"/>
+      </svg>
       <span class="anel a1"></span><span class="anel a2"></span><span class="anel a3"></span>
-      <span class="varredura"></span>
-      <span class="ponto" style="--x:22%;--y:30%;--d:0s"></span>
-      <span class="ponto" style="--x:70%;--y:22%;--d:.8s"></span>
-      <span class="ponto" style="--x:80%;--y:62%;--d:1.6s"></span>
-      <span class="ponto" style="--x:30%;--y:74%;--d:2.4s"></span>
-      <span class="ponto" style="--x:58%;--y:84%;--d:3.2s"></span>
-      <span class="ponto" style="--x:12%;--y:52%;--d:4s"></span>
+      <span class="giro"><span class="varredura" id="varredura"></span></span>
+      <div class="pessoas" id="pessoas"></div>
       <span class="loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><b>Sua loja</b></span>
-      <span class="raio">raio que você escolhe</span>
     </div>
-    <div class="conversas" aria-hidden="true">
-      <p class="msg m1"><span>Instagram</span>Oi! Vi o anúncio, ainda tem horário hoje?</p>
-      <p class="msg m2"><span>Google</span>Vocês entregam no meu bairro?</p>
-      <p class="msg m3"><span>Facebook</span>Qual o valor? Queria passar aí amanhã.</p>
+    <div class="zap-painel" aria-hidden="true">
+      <div class="zap-topo"><span class="zap-icone"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Z"/></svg></span><b>Seu WhatsApp</b><span class="zap-cont"><b id="contador">0</b> conversas novas</span></div>
+      <ul id="zap-lista"><li class="zap-vazio">Esperando o anúncio rodar…</li></ul>
     </div>
-    <figcaption>Exemplo ilustrativo de como funciona.</figcaption>
+    <figcaption>O círculo é a região que você escolhe para o anúncio aparecer. Exemplo ilustrativo.</figcaption>
   </figure>
 </section>
 
@@ -242,6 +238,65 @@
     a.target = '_blank'
     a.rel = 'noopener'
   })
+
+  // Radar (12/12): a varredura gira; quando passa por uma pessoa, ela acende, aparece o balão colado nela
+  // e a conversa cai no painel do WhatsApp. Tudo calculado aqui para o balão sair sempre no ponto certo.
+  ;(() => {
+    const area = document.getElementById('radar'), camada = document.getElementById('pessoas')
+    const varre = document.getElementById('varredura'), lista = document.getElementById('zap-lista'), cont = document.getElementById('contador')
+    if (!area) return
+    const PESSOAS = [
+      { a: 38, r: .36, canal: 'Instagram', txt: 'Vi o anúncio! Ainda tem horário hoje?' },
+      { a: 98, r: .40, canal: 'Google', txt: 'Vocês entregam no meu bairro?' },
+      { a: 150, r: .34, canal: 'Facebook', txt: 'Qual o valor? Passo aí amanhã.' },
+      { a: 214, r: .38, canal: 'Instagram', txt: 'Tem esse no tamanho M?' },
+      { a: 262, r: .33, canal: 'Google', txt: 'Que horas vocês abrem?' },
+      { a: 322, r: .41, canal: 'Facebook', txt: 'Aceita Pix? Quero reservar.' },
+    ]
+    const els = PESSOAS.map((p) => {
+      const rad = (p.a * Math.PI) / 180, x = 50 + Math.sin(rad) * p.r * 100, y = 50 - Math.cos(rad) * p.r * 100
+      const el = document.createElement('div')
+      el.className = 'pessoa' + (y > 50 && y < 70 ? ' baixo' : '') + (x < 32 ? ' esq' : x > 68 ? ' dir' : '')
+      el.style.left = x + '%'; el.style.top = y + '%'
+      el.innerHTML = '<i></i><p class="balao"><span class="canal c-' + p.canal.toLowerCase() + '">' + p.canal + '</span>' + p.txt + '</p>'
+      camada.appendChild(el)
+      return el
+    })
+    let total = 0
+    const chegou = (i) => {
+      const p = PESSOAS[i], el = els[i]
+      el.classList.remove('viu'); void el.offsetWidth; el.classList.add('viu')
+      setTimeout(() => el.classList.remove('viu'), 1900)
+      setTimeout(() => {
+        const v = lista.querySelector('.zap-vazio'); if (v) v.remove()
+        const li = document.createElement('li')
+        li.innerHTML = '<span class="canal c-' + p.canal.toLowerCase() + '">' + p.canal + '</span><span class="zap-txt">' + p.txt + '</span><time>agora</time>'
+        lista.prepend(li)
+        while (lista.children.length > 3) lista.lastElementChild.remove()
+        total = total >= 24 ? 1 : total + 1
+        cont.textContent = total
+      }, 900)
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      [0, 3].forEach((i) => els[i].classList.add('viu', 'fixo'));
+      [0, 3, 5].forEach(chegou)
+      return
+    }
+    const VOLTA = 7000
+    let ang = 300, antes = null, visivel = true
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting }).observe(area)
+    const passo = (t) => {
+      if (antes !== null && visivel) {
+        const novo = ang + ((t - antes) / VOLTA) * 360
+        PESSOAS.forEach((p, i) => { for (const base of [0, 360, 720]) { const alvo = p.a + base; if (ang < alvo && novo >= alvo) chegou(i) } })
+        ang = novo >= 360 ? novo - 360 : novo
+        varre.style.transform = 'rotate(' + ang + 'deg)'
+      }
+      antes = t
+      requestAnimationFrame(passo)
+    }
+    requestAnimationFrame(passo)
+  })()
 </script>
 </body>
 </html>
