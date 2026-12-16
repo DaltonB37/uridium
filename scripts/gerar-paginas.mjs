@@ -148,6 +148,8 @@ function pagina({ slug, titulo, descricao, ld, corpo }) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/og-image.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
@@ -160,7 +162,7 @@ function pagina({ slug, titulo, descricao, ld, corpo }) {
 ${corpo}
 ${LINKS(slug)}
 </main>
-<footer class="rodape"><p><b>Uridium</b> · ${esc(AGENCIA.slogan)} Grande Vitória (ES), atendimento em todo o Brasil.</p><p><a href="../">Página inicial</a> <a href="${esc(zap(MSG(slug)))}" target="_blank" rel="noopener">WhatsApp (27) 99274-8728</a> <a href="mailto:${AGENCIA.email}">${AGENCIA.email}</a> <a href="${AGENCIA.instagram}" rel="noopener">Instagram</a> <a href="../privacidade.html">Privacidade</a></p></footer>
+<footer class="rodape"><p><b>Uridium</b> · ${esc(AGENCIA.slogan)} Grande Vitória (ES), atendimento em todo o Brasil.</p><p><a href="../">Página inicial</a> <a href="${esc(zap(MSG(slug)))}" target="_blank" rel="noopener">WhatsApp (27) 99274-8728</a> <a href="mailto:${AGENCIA.email}">${AGENCIA.email}</a> <a href="${AGENCIA.instagram}" rel="noopener">Instagram</a> <a href="${AGENCIA.youtube}" rel="noopener">YouTube</a> <a href="${AGENCIA.threads}" rel="noopener">Threads</a><a href="../privacidade.html">Privacidade</a></p></footer>
 </body>
 </html>
 `

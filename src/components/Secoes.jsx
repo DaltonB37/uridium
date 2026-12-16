@@ -404,6 +404,7 @@ export function Rodape() {
           <li><a className={link} href={linkWhatsApp('Olá! Vim pelo site da Uridium.')} target="_blank" rel="noopener noreferrer"><IconeZap className="h-4 w-4" /> WhatsApp</a></li>
           <li><a className={link} href={AGENCIA.instagram} target="_blank" rel="noopener noreferrer"><IconeInstagram /> Instagram</a></li>
           <li><a className={link} href={AGENCIA.youtube} target="_blank" rel="noopener noreferrer"><IconeYouTube /> YouTube</a></li>
+          <li><a className={link} href={AGENCIA.threads} target="_blank" rel="noopener noreferrer"><IconeThreads /> Threads</a></li>
           {AGENCIA.email && <li><a className={link} href={`mailto:${AGENCIA.email}`}><Mail className="h-4 w-4" /> {AGENCIA.email}</a></li>}
         </ul>
       </div>
